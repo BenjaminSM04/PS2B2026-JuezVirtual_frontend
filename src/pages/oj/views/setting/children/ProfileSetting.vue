@@ -217,7 +217,9 @@
 <script>
 import api from '@oj/api'
 import utils from '@/utils/utils'
-import {VueCropper} from 'vue-cropper'
+// El dist minificado de vue-cropper 0.6.5 llega con `render` como objeto tras nuestro build
+// (el recortador no se dibujaba y el avatar no se subía); se compila desde su fuente .vue.
+import VueCropper from 'vue-cropper/src/vue-cropper.vue'
 import {types} from '@/store'
 import {languages} from '@/i18n'
 
@@ -386,26 +388,22 @@ export default {
 
     uploadAvatar () {
       this.$refs.cropper.getCropBlob(blob => {
+        if (!blob || !blob.size) {
+          this.$error(this.$i18n.t('m.Avatar_Upload_Failed'))
+          return
+        }
+
         let form = new window.FormData()
-
-        let file = new window.File(
-          [blob],
-          'avatar.' + this.avatarOption.outputType
-        )
-
-        form.append('image', file)
+        form.append('image', blob, 'avatar.' + this.avatarOption.outputType)
 
         this.loadingUploadBtn = true
 
-        this.$http({
-          method: 'post',
-          url: 'upload_avatar',
-          data: form,
-          headers: {
-            'content-type': 'multipart/form-data'
-          }
-        }).then(res => {
+        this.$http.post('upload_avatar', form).then(res => {
           this.loadingUploadBtn = false
+          if (res.data.error) {
+            this.$error(this.$i18n.t('m.Avatar_Upload_Failed'))
+            return
+          }
 
           this.$success(this.$i18n.t('m.Avatar_Updated'))
 
@@ -473,24 +471,25 @@ export default {
 
 .setting-main {
   padding: 25px;
-  background: #f4f7f8;
+  background: transparent;
 }
 
 .section-title {
   font-size: 22px;
   font-weight: bold;
-  color: #003B4A;
+  color: var(--lj-text);
   margin-bottom: 25px;
-  border-left: 5px solid #A60550;
+  border-left: 5px solid var(--lj-primary);
   padding-left: 12px;
 }
 
 .profile-card {
-  background: white;
+  background: var(--lj-surface);
+  border: 1px solid var(--lj-border);
   border-radius: 16px;
   padding: 25px;
   margin-bottom: 30px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  box-shadow: var(--lj-shadow);
 }
 
 .upload-area {
@@ -499,7 +498,7 @@ export default {
 }
 
 .upload-text {
-  color: #664D59;
+  color: var(--lj-muted);
   font-size: 15px;
   margin-top: 10px;
 }
@@ -553,14 +552,15 @@ export default {
 .save-btn {
   background: #003B4A !important;
   border-color: #003B4A !important;
+  color: #fff !important;
   border-radius: 10px;
   padding: 10px 25px;
   font-weight: bold;
 }
 
 .save-btn:hover {
-  background: #A60550 !important;
-  border-color: #A60550 !important;
+  background: #852344 !important;
+  border-color: #852344 !important;
 }
 
 .upload-modal {
