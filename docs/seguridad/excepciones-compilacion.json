@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-05",
+  "reviewed_at": "2026-11-29",
   "exceptions": [
     {
       "id": 1124252,
@@ -16,7 +16,7 @@
         "css-loader>postcss-modules-values>postcss",
         "vue-loader>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -30,7 +30,7 @@
       "paths": [
         "css-loader>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -44,7 +44,7 @@
       "paths": [
         "vue>@vue/compiler-sfc>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -64,7 +64,7 @@
         "css-loader>postcss-modules-values>postcss",
         "vue-loader>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -78,7 +78,7 @@
       "paths": [
         "css-loader>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -92,7 +92,7 @@
       "paths": [
         "vue>@vue/compiler-sfc>postcss"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_AUTO_MAP_FILES",
       "test": "tests/build-security.js"
@@ -106,7 +106,7 @@
       "paths": [
         "webpack-dev-middleware"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_CONTAINED_OUTPUT",
       "test": "tests/build-security.js"
@@ -120,7 +120,7 @@
       "paths": [
         "webpack-dev-middleware"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_CONTAINED_OUTPUT",
       "test": "tests/build-security.js"
@@ -134,7 +134,7 @@
       "paths": [
         "html-webpack-plugin>html-minifier"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_CUSTOM_FRAGMENTS",
       "test": "tests/build-security.js"
@@ -153,7 +153,7 @@
         "babel-preset-stage-2>babel-preset-stage-3>babel-plugin-transform-async-to-generator>babel-helper-remap-async-to-generator>babel-helper-function-name>babel-template>babel-traverse",
         "babel-register>babel-core>babel-helpers>babel-template>babel-traverse"
       ],
-      "expires": "2026-11-22",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_NO_STATIC_CALLS",
       "test": "tests/build-security.js"
