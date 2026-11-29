@@ -19,7 +19,7 @@ detiene la instalación. `--ignore-scripts` no sirve para producir una entrega.
 | PostCSS 5/6/8.4 | Impide carga implícita de ficheros `.map` desde comentarios CSS. Conserva inline y `prev` de configuración de confianza. Regresión en todas las copias instaladas. |
 | Webpack dev middleware 1.12 | Valida prefijo y confinamiento de la ruta decodificada al directorio de salida; pruebas de recorrido y colisión de prefijo. El servidor solo escucha loopback. |
 
-La excepción por cada aviso es temporal hasta **22/11/2026**, responsable
+La excepción por cada aviso es temporal hasta **29/12/2026** (revisada el 29/11/2026), responsable
 BenjaminSM04; está acotada por ID, versión y ruta. `node build/audit-dependencies.js`
 ejecuta la auditoría completa, rechaza alertas altas/críticas desconocidas o vencidas
 y exige regresiones e integridad. No modifica el resultado bruto del escáner.
