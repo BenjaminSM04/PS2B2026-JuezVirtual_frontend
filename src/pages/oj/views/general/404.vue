@@ -13,7 +13,7 @@
         </p>
 
         <p class="error404-body-con-message error404-body-con-hint">
-          {{ $t('m.Page_Not_Found_Hint') }}
+          {{ hint }}
         </p>
 
         <!-- BOTONES (REQUERIDO) -->
@@ -46,6 +46,18 @@
 <script>
 export default {
   name: 'Error404',
+  computed: {
+    hint () {
+      const reasons = {
+        problem: 'm.V2_Not_Found_Problem',
+        contest: 'm.V2_Not_Found_Contest',
+        user: 'm.V2_Not_Found_User',
+        submission: 'm.V2_Not_Found_Submission'
+      }
+      const key = reasons[this.$route.query.r]
+      return this.$t(key || 'm.Page_Not_Found_Hint')
+    }
+  },
   methods: {
     backPage () {
       this.$router.go(-1)

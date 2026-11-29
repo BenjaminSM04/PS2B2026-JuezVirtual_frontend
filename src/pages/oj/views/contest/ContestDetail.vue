@@ -193,6 +193,7 @@
   import { types } from '@/store'
   import { CONTEST_STATUS_REVERSE, CONTEST_STATUS } from '@/utils/constants'
   import time from '@/utils/time'
+  import { isNotFoundError, goNotFound } from '@/utils/backendMessages'
 
   export default {
     name: 'ContestDetail',
@@ -201,6 +202,7 @@
       return {
         CONTEST_STATUS: CONTEST_STATUS,
         route_name: '',
+        overviewLoadedFor: null,
         btnLoading: false,
         contestID: '',
         contestPassword: '',
@@ -274,6 +276,8 @@
           }, 1000)
         }
         this.loadOverviewData()
+      }, (res) => {
+        if (isNotFoundError(res)) goNotFound(this.$router, 'contest')
       })
     },
     methods: {
@@ -296,6 +300,9 @@
         })
       },
       loadOverviewData () {
+        // Sin la contraseña del concurso la API rechaza estos datos; se cargan al entrar.
+        if (this.passwordFormVisible || this.overviewLoadedFor === this.contestID) return
+        this.overviewLoadedFor = this.contestID
         // Estadísticas a partir de los problemas del concurso
         api.getContestProblemList(this.contestID).then(res => {
           const problems = res.data.data || []
@@ -410,6 +417,10 @@
         this.route_name = newVal.name
         this.contestID = newVal.params.contestID
         this.changeDomTitle({title: this.contest.title})
+      },
+      // Al obtener acceso (contraseña correcta o acceso previo) se cargan las estadísticas.
+      passwordFormVisible (visible) {
+        if (!visible && this.contest.id) this.loadOverviewData()
       }
     },
     beforeDestroy () {
