@@ -2,6 +2,7 @@ import Vue from 'vue'
 import store from '@/store'
 import axios from 'axios'
 import {installCsrf} from '@/utils/csrf'
+import {errorText} from '@/utils/backendMessages'
 installCsrf()
 
 Vue.prototype.$http = axios
@@ -319,7 +320,8 @@ function ajax (url, method, options) {
     }, res => {
       // API请求异常，一般为Server error 或 network error
       reject(res)
-      Vue.prototype.$error(res.data.data)
+      // Sin respuesta del servidor (red caída o error 5xx) res.data no existe.
+      Vue.prototype.$error(errorText(res))
     })
   })
 }

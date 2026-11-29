@@ -3,6 +3,24 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.4] - 2026-11-29
+
+### Experiencia
+- Los mensajes de error del servidor se muestran en español (usuario o contraseña incorrectos, usuario o correo ya registrados, contraseña de concurso incorrecta, concurso no iniciado, envío sin sesión, etc.).
+- Un problema, concurso, usuario o envío inexistente lleva a la página «no encontrado» con el motivo, en lugar de mostrar una página vacía con datos inventados (un envío ya no aparece como «Aceptado» antes de cargar).
+- Sin conexión o con un error del servidor aparece un aviso claro y la página no se rompe; si varias peticiones fallan a la vez se muestra un solo aviso.
+- Un estudiante que abre /admin vuelve al acceso del panel con un aviso de que su cuenta no tiene permisos de administración.
+- Al cambiar la contraseña o el correo con datos incorrectos se muestra un único mensaje con la causa.
+- Un concurso con contraseña ya no muestra «Contraseña incorrecta» al abrirlo; las estadísticas se cargan al entrar. El ranking de un concurso no iniciado ya no deja errores.
+- Cerrar sesión abriendo /logout directamente ya no deja la sesión aparentemente abierta.
+- El enlace de GitHub de las preguntas frecuentes lleva al repositorio de despliegue del juez (BenjaminSM04/OnlineJudge_Deploy) y se abre en otra pestaña.
+
+## [2.2.3] - 2026-11-27
+
+### Experiencia
+- El avatar vuelve a cambiarse: el recortador no se dibujaba (el paquete precompilado de vue-cropper quedaba sin función de dibujo tras el build), el recorte salía vacío y la imagen no llegaba al servidor, así que al recargar volvía el avatar predeterminado. Ahora el componente se compila desde su fuente y la imagen se guarda y se mantiene tras recargar, cerrar sesión y redesplegar.
+- El botón «Subir imagen» del diálogo del avatar muestra su texto en blanco.
+
 ## [2.2.2] - 2026-11-27
 
 ### Experiencia

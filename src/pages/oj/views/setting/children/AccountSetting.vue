@@ -327,15 +327,13 @@ export default {
             })
           }, 5000)
         }, res => {
-          if (res.data.data === 'tfa_required') {
+          if (res && res.data && res.data.data === 'tfa_required') {
             this.visible.tfaRequired = true
           }
 
           this.loading.btnPassword = false
 
-          this.$error(
-            'Ocurrió un error al actualizar la contraseña'
-          )
+          // El mensaje concreto ya lo muestra la capa de API; no se repite uno genérico.
         })
       })
     },
@@ -363,15 +361,13 @@ export default {
           this.$refs.formEmail.resetFields()
           this.$store.dispatch('getProfile')
         }, res => {
-          if (res.data.data === 'tfa_required') {
+          if (res && res.data && res.data.data === 'tfa_required') {
             this.visible.tfaRequired = true
           }
 
           this.loading.btnEmail = false
 
-          this.$error(
-            'Ocurrió un error al actualizar el correo'
-          )
+          // El mensaje concreto ya lo muestra la capa de API; no se repite uno genérico.
         })
       })
     }
@@ -430,6 +426,7 @@ export default {
 .save-btn {
   background: #003B4A !important;
   border-color: #003B4A !important;
+  color: #fff !important;
   border-radius: 10px;
   padding: 10px 25px;
   font-weight: bold;

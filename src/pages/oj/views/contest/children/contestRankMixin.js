@@ -47,6 +47,8 @@ export default {
           this.applyToChart(res.data.data.results.slice(0, 10))
         }
         this.applyToTable(res.data.data.results)
+      }, () => {
+        if (this.showChart && !refresh && this.$refs.chart) this.$refs.chart.hideLoading()
       })
     },
     handleAutoRefresh (status) {

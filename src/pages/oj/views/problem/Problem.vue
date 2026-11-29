@@ -283,6 +283,7 @@
   import VerdictBuddy from '@oj/components/VerdictBuddy.vue'
   import {pie, largePie, getItemColor} from './chartData'
   import {getDefaultTemplate} from '@/utils/defaultTemplates'
+  import {isNotFoundError, goNotFound} from '@/utils/backendMessages'
 
   // 只显示这些状态的图形占用
   const filtedStatus = ['-1', '-2', '0', '1', '2', '3', '4', '8']
@@ -391,8 +392,9 @@
           } else {
             this.code = getDefaultTemplate(this.language)
           }
-        }, () => {
+        }, (res) => {
           this.$Loading.error()
+          if (this.$route.fullPath === routePath && isNotFoundError(res)) goNotFound(this.$router, 'problem')
         })
       },
       changePie (problemData) {

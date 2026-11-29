@@ -52,7 +52,7 @@ const actions = {
       commit(types.CHANGE_PROFILE, {
         profile: res.data.data || {}
       })
-    })
+    }, () => {})  // el aviso ya lo muestra la capa de API
   },
   clearProfile ({commit}) {
     commit(types.CHANGE_PROFILE, {

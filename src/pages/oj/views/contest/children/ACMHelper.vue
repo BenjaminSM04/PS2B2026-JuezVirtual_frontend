@@ -139,7 +139,7 @@
         this.getContestProblems().then((res) => {
           this.mapProblemDisplayID()
           this.getACInfo()
-        })
+        }, () => {})
       } else {
         this.mapProblemDisplayID()
         this.getACInfo()

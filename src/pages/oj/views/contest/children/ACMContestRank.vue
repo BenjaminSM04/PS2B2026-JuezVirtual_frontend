@@ -216,7 +216,7 @@
         this.getContestProblems().then((res) => {
           this.addTableColumns(res.data.data)
           this.addChartCategory(res.data.data)
-        })
+        }, () => {})  // concurso sin empezar o sin acceso: el aviso ya se mostró
       } else {
         this.addTableColumns(this.contestProblems)
         this.addChartCategory(this.contestProblems)

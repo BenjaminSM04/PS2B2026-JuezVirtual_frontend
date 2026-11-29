@@ -176,6 +176,13 @@ export default [
     component: FAQ
   },
   {
+    // Destino de las páginas de detalle cuando el recurso no existe.
+    path: '/no-encontrado',
+    name: 'not-found',
+    meta: {title: '404'},
+    component: NotFound
+  },
+  {
     path: '*',
     meta: {title: '404'},
     component: NotFound
