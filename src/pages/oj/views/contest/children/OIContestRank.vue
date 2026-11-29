@@ -206,7 +206,7 @@
       if (this.contestProblems.length === 0) {
         this.getContestProblems().then((res) => {
           this.addTableColumns(res.data.data)
-        })
+        }, () => {})  // concurso sin empezar o sin acceso: el aviso ya se mostró
       } else {
         this.addTableColumns(this.contestProblems)
       }

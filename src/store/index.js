@@ -46,7 +46,7 @@ const rootActions = {
       commit(types.UPDATE_WEBSITE_CONF, {
         websiteConfig: res.data.data
       })
-    })
+    }, () => {})  // el aviso ya lo muestra la capa de API
   },
   changeModalStatus ({commit}, payload) {
     commit(types.CHANGE_MODAL_STATUS, payload)

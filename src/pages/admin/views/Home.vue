@@ -96,7 +96,9 @@ import ScreenFull from '@admin/components/ScreenFull.vue'
 import KatexEditor from '@admin/components/KatexEditor.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import api from '../api'
-import { languages, setLanguage } from '@/i18n'
+import Vue from 'vue'
+import i18n, { languages, setLanguage } from '@/i18n'
+import { USER_TYPE } from '@/utils/constants'
 
 export default {
   name: 'app',
@@ -120,12 +122,16 @@ export default {
       if (!res.data.data) {
         // not login
         next({ name: 'login' })
+      } else if (res.data.data.user.admin_type === USER_TYPE.REGULAR_USER) {
+        // Un estudiante no debe ver el panel aunque la API ya le niegue los datos.
+        Vue.prototype.$error(i18n.t('m.V2_Admin_No_Permission'))
+        next({ name: 'login' })
       } else {
         next((vm) => {
           vm.$store.commit(types.CHANGE_PROFILE, { profile: res.data.data })
         })
       }
-    })
+    }, () => next({ name: 'login' }))
   },
   methods: {
     goOj () {
