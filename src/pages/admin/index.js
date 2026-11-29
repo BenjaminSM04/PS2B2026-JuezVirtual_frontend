@@ -3,6 +3,7 @@ import Vue from 'vue'
 import App from './App.vue'
 import store from '@/store'
 import i18n from '@/i18n'
+import { translateBackendMessage } from '@/utils/backendMessages'
 import Element from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
 
@@ -32,7 +33,7 @@ Vue.use(Element, {
 })
 
 Vue.prototype.$error = (msg) => {
-  Vue.prototype.$message({'message': msg, 'type': 'error'})
+  Vue.prototype.$message({'message': translateBackendMessage(msg), 'type': 'error'})
 }
 
 Vue.prototype.$warning = (msg) => {

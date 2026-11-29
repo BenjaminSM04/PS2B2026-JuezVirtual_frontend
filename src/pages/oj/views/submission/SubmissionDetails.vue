@@ -1,5 +1,6 @@
 <template>
-  <Row type="flex" justify="space-around">
+  <!-- Hasta cargar el envío no se muestra un estado inventado (antes decía «Aceptado»). -->
+  <Row v-if="submission.id" type="flex" justify="space-around">
     <Col :span="20" id="status">
       <Alert :type="status.type" showIcon>
         <span class="title" style="font-weight: bold;">{{$t('m.' + status.statusName.replace(/ /g, "_"))}}</span>
@@ -46,6 +47,10 @@
       </div>
     </Col>
   </Row>
+  <div v-else class="submission-pending">
+    <Spin v-if="loading" size="large"></Spin>
+    <p v-else>{{$t('m.V2_Not_Found_Submission')}}</p>
+  </div>
 
 </template>
 
@@ -53,6 +58,7 @@
   import api from '@oj/api'
   import {JUDGE_STATUS} from '@/utils/constants'
   import utils from '@/utils/utils'
+  import { isNotFoundError, goNotFound } from '@/utils/backendMessages'
   import Highlight from '@/pages/oj/components/Highlight'
 
   export default {
@@ -107,7 +113,7 @@
           }
         },
         isConcat: false,
-        loading: false
+        loading: true
       }
     },
     mounted () {
@@ -151,8 +157,9 @@
             }
           }
           this.submission = data
-        }, () => {
+        }, (res) => {
           this.loading = false
+          if (isNotFoundError(res)) goNotFound(this.$router, 'submission')
         })
       },
       shareSubmission (shared) {
@@ -183,6 +190,12 @@
 </script>
 
 <style scoped lang="less">
+  .submission-pending {
+    padding: 80px 20px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--lj-muted, #6b7a74);
+  }
   #status {
     .title {
       font-size: 20px;

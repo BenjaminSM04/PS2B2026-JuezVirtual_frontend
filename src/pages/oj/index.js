@@ -4,6 +4,7 @@ import App from './App.vue'
 import router from './router'
 import store from '@/store'
 import i18n from '@/i18n'
+import { translateBackendMessage } from '@/utils/backendMessages'
 import VueClipboard from 'vue-clipboard2'
 
 import iView from 'iview'
@@ -55,7 +56,15 @@ Vue.component(Panel.name, Panel)
 Vue.prototype.$Message.config({
   duration: 2
 })
-Vue.prototype.$error = (s) => Vue.prototype.$Message.error(s)
+// Si varias peticiones fallan a la vez (p. ej. sin red) se muestra un solo aviso igual.
+let lastError = {text: '', at: 0}
+Vue.prototype.$error = (s) => {
+  const text = translateBackendMessage(s)
+  const at = Date.now()
+  if (text === lastError.text && at - lastError.at < 2500) return
+  lastError = {text, at}
+  Vue.prototype.$Message.error(text)
+}
 Vue.prototype.$info = (s) => Vue.prototype.$Message.info(s)
 Vue.prototype.$success = (s) => Vue.prototype.$Message.success(s)
 

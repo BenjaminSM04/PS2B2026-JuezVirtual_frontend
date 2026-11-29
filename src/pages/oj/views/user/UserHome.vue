@@ -64,6 +64,7 @@
   import { mapActions } from 'vuex'
   import api from '@oj/api'
   import AnimatedNumber from '@/components/AnimatedNumber.vue'
+  import { isNotFoundError, goNotFound } from '@/utils/backendMessages'
 
   export default {
     components: {
@@ -87,6 +88,8 @@
           this.changeDomTitle({title: res.data.data.user.username})
           this.profile = res.data.data
           this.getSolvedProblems()
+        }, (res) => {
+          if (isNotFoundError(res)) goNotFound(this.$router, 'user')
         })
       },
       getSolvedProblems () {
