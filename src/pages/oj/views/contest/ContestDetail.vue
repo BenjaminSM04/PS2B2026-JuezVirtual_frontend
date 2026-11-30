@@ -116,7 +116,15 @@
               </Col>
             </Row>
 
-            <Table :columns="columns" :data="contest_table" disabled-hover style="margin-bottom: 40px;"></Table>
+            <Table class="contest-info-table" :columns="columns" :data="contest_table" disabled-hover style="margin-bottom: 40px;"></Table>
+            <!-- En móvil la tabla de 5 columnas partía el texto letra por letra: se muestra como lista. -->
+            <dl class="contest-info-mobile">
+              <div><dt>{{$t('m.StartAt')}}</dt><dd>{{contest.start_time | localtime}}</dd></div>
+              <div><dt>{{$t('m.EndAt')}}</dt><dd>{{contest.end_time | localtime}}</dd></div>
+              <div><dt>{{$t('m.ContestType')}}</dt><dd>{{contest.contest_type ? $t('m.' + contest.contest_type.replace(' ', '_')) : ''}}</dd></div>
+              <div><dt>{{$t('m.Rule')}}</dt><dd>{{contest.rule_type ? $t('m.' + contest.rule_type) : ''}}</dd></div>
+              <div><dt>{{$t('m.Creator')}}</dt><dd>{{contest.created_by ? contest.created_by.username : ''}}</dd></div>
+            </dl>
           </div>
       </div>
 
@@ -707,4 +715,22 @@
     }
   }
 }
+
+  .contest-info-mobile { display: none; }
+
+  // Móvil: el menú del concurso pasa arriba como fila deslizable y el contenido usa todo el ancho.
+  @media (max-width: 768px) {
+    .flex-container { flex-direction: column; align-items: stretch; }
+    .flex-container #contest-main { width: 100%; flex: none; order: 2; }
+    .flex-container #contest-menu { width: 100%; margin: 0 0 14px; order: 1; }
+    #contest-menu /deep/ ul { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #contest-menu /deep/ li { flex: none; white-space: nowrap; border-bottom: 0; }
+    .contest-info-table { display: none; }
+    .contest-info-mobile {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 30px;
+      > div { background: var(--lj-surface); border: 1px solid var(--lj-border); border-radius: 10px; padding: 10px 12px; }
+      dt { font-size: 12px; color: var(--lj-muted); }
+      dd { margin: 2px 0 0; font-weight: 600; color: var(--lj-text); word-break: break-word; }
+    }
+  }
 </style>

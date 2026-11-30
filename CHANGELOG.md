@@ -3,6 +3,15 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.5] - 2026-11-30
+
+### Experiencia
+- En modo oscuro se leen las opciones de los desplegables y submenús (Ranking, filtro de estado de envíos, regla y estado de concursos, dificultad de problemas).
+- Los filtros desplegables de envíos, problemas y concursos se abren hacia la derecha y ya no quedan cortados por el borde del panel.
+- Móvil: en el concurso, el menú pasa arriba como una fila deslizable y ya no tapa las tarjetas; los datos del concurso se muestran como lista en lugar de una tabla con el texto partido letra por letra.
+- Móvil: la lista de concursos ocupa todo el ancho y el estado se lee en una sola línea; las tablas de ranking (ACM, OI y del concurso) se desplazan horizontalmente en lugar de aplastar las columnas.
+- El nombre de usuario en los rankings usa el color del tema y se lee en modo oscuro.
+
 ## [2.2.4] - 2026-11-29
 
 ### Experiencia

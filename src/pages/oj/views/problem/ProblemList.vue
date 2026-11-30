@@ -9,7 +9,7 @@
       <Col :xs="24" :sm="24" :md="18">
         <Panel shadow>
           <div class="problem-toolbar">
-            <Dropdown @on-click="filterByDifficulty">
+            <Dropdown placement="bottom-start" @on-click="filterByDifficulty">
               <span
                 >{{ query.difficulty === '' ? this.$i18n.t('m.Difficulty') : this.$i18n.t('m.' + query.difficulty) }}
                 <Icon type="arrow-down-b"></Icon>
