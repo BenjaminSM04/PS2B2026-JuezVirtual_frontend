@@ -112,7 +112,7 @@
 
         <Row type="flex" :gutter="30" justify="space-around">
 
-          <Col :span="11">
+          <Col :xs="24" :sm="11">
 
             <FormItem
               :label="$t('m.Real_Name')"
@@ -173,7 +173,7 @@
           </Col>
 
           <!-- DERECHA -->
-          <Col :span="11">
+          <Col :xs="24" :sm="11">
 
             <FormItem
               :label="$t('m.Mood')"
@@ -550,6 +550,7 @@ export default {
 }
 
 .save-btn {
+  white-space: nowrap;
   background: #003B4A !important;
   border-color: #003B4A !important;
   color: #fff !important;

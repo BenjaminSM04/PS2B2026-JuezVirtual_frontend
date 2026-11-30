@@ -82,6 +82,10 @@ html[data-lizard-theme='dark'] {
   .admin-shell .el-input.is-disabled .el-input__inner { background: var(--lj-soft); color: var(--lj-muted); border-color: var(--lj-border); }
   .el-dialog__title { color: var(--lj-text); }
   /* Confirmaciones y avisos con campo se montan en body, fuera de .admin-shell. */
+  // Avisos emergentes («¡Por favor inicie sesión primero!», errores): iView los pinta en blanco y el
+  // texto heredaba el color claro del tema oscuro, así que no se leían.
+  .ivu-message-notice-content, .ivu-notice-notice { background: var(--lj-surface); border: 1px solid var(--lj-border); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+  .ivu-message-custom-content span, .ivu-notice-title, .ivu-notice-desc { color: var(--lj-text); }
   .el-message-box { background: var(--lj-surface); border-color: var(--lj-border); }
   .el-message-box__title, .el-message-box__message, .el-message-box__message p { color: var(--lj-text); }
   .el-message-box__headerbtn .el-message-box__close { color: var(--lj-muted); }
@@ -150,6 +154,10 @@ html[data-lizard-theme='dark'] {
 .ivu-tag-green, .ivu-tag-green.ivu-tag-dot .ivu-tag-dot-inner { background: #15803d !important; border-color: #15803d !important; }
 .admin-shell .el-tag.el-tag--success { color: #15803d; }
 .admin-shell .el-tag.el-tag--info { color: #5b6570; }
+.admin-shell .el-tag.el-tag--danger { color: #b42318; }
+.admin-shell .el-tag.el-tag--primary { color: #1d5d99; }
+/* Etiquetas naranja de iView («Error de Compilación», «Pendiente»…): texto blanco sobre naranja claro. */
+.ivu-tag-yellow:not(.ivu-tag-dot) { background: #b45309 !important; border-color: #b45309 !important; }
 .admin-shell .el-tag.el-tag--gray, .admin-shell .el-tag:not([class*='el-tag--']) { color: #1d5d99; }
 .ivu-select-placeholder, .ivu-input::placeholder { color: #7d848c !important; }
 .admin-shell .el-form-item__error { color: #c62828; }

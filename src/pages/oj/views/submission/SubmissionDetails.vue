@@ -60,6 +60,7 @@
   import utils from '@/utils/utils'
   import { isNotFoundError, goNotFound } from '@/utils/backendMessages'
   import Highlight from '@/pages/oj/components/Highlight'
+  import { mobileColumns } from '@/utils/responsive'
 
   export default {
     name: 'submissionDetails',
@@ -116,6 +117,10 @@
         loading: true
       }
     },
+    created () {
+      // En móvil la tabla se desplaza en lugar de partir el texto letra por letra.
+      mobileColumns(this.columns, 120)
+    },
     mounted () {
       this.getSubmission()
     },
@@ -153,7 +158,8 @@
                   key: 'signal'
                 }
               ]
-              this.columns = this.columns.concat(adminColumn)
+              // Se crea un arreglo nuevo para que la tabla tome también los anchos de móvil.
+              this.columns = mobileColumns(this.columns.concat(adminColumn), 120)
             }
           }
           this.submission = data

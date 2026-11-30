@@ -214,7 +214,9 @@
     flex-flow: row wrap;
     justify-content: flex-start;
     .flex-child {
-      flex: 1 0;
+      // Con base 0 todas las sesiones cabían en una fila y quedaban como líneas ilegibles.
+      flex: 1 1 260px;
+      min-width: 240px;
       max-width: 350px;
       margin-right: 30px;
       margin-bottom: 30px;
