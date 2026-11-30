@@ -156,4 +156,9 @@
   min-height: 100vh;
   padding: 20px;
 } */
+
+  // Título del concurso con el color del tema (en modo oscuro el guindo fijo no se leía) y
+  // etiqueta de duración con un verde que da contraste suficiente al texto blanco.
+  .contest-title, .contest-title /deep/ span { color: var(--lj-primary) !important; }
+  .contest-content-tags .ivu-btn-success { background: #1d7048; border-color: #1d7048; color: #fff; }
 </style>

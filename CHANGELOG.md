@@ -3,6 +3,15 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.6] - 2026-11-30
+
+### Experiencia
+- Modo oscuro: los avisos emergentes (por ejemplo «¡Por favor inicie sesión primero!» y los errores) ya no salen con texto claro sobre fondo blanco; el título del concurso en el inicio y la página «no encontrado» se leen.
+- Seguridad: con muchas sesiones abiertas, las tarjetas se acomodan en filas en lugar de quedar como líneas ilegibles.
+- Móvil: los títulos de anuncios ya no caen letra por letra; las tablas de envíos, del detalle del envío y del asistente ACM se desplazan horizontalmente sin estirar la página; el perfil público y el formulario de perfil usan todo el ancho.
+- Contraste: etiquetas naranja («Error de Compilación», «Pendiente»), etiqueta de duración del inicio, estados de la lista de concursos del admin, ayudas de la importación y etiquetas de la sesión del panel.
+- El token del servidor de evaluación ya no se sale del panel en pantallas angostas.
+
 ## [2.2.5] - 2026-11-30
 
 ### Experiencia

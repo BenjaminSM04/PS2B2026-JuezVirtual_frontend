@@ -87,14 +87,14 @@ export default {
     text-align: center;
     font-size: 26px;
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--lj-text, #2c3e50);
     margin-top: 10px;
   }
 
   &-body-con-hint {
     font-size: 18px;
     font-weight: 500;
-    color: #6D6E71;
+    color: var(--lj-muted, #6D6E71);
   }
 
   &-btn-con {
