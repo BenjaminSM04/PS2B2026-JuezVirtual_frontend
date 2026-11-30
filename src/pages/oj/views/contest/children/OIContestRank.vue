@@ -62,6 +62,7 @@
   import Pagination from '@oj/components/Pagination'
   import ContestRankMixin from './contestRankMixin'
   import utils from '@/utils/utils'
+  import { mobileColumns, isMobile } from '@/utils/responsive'
 
   export default {
     name: 'acm-contest-rank',
@@ -200,6 +201,10 @@
         }
       }
     },
+    created () {
+      // Antes de dibujar la tabla: iView no recalcula si el ancho cambia después.
+      mobileColumns(this.columns)
+    },
     mounted () {
       this.contestID = this.$route.params.contestID
       this.getContestRankData(1)
@@ -244,6 +249,7 @@
           this.columns.push({
             align: 'center',
             key: problem.id,
+            width: isMobile() ? 80 : null,
             renderHeader: (h, params) => {
               return h('Tooltip', {
                 props: {

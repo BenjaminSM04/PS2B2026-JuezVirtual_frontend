@@ -6,7 +6,7 @@
         <div slot="extra">
           <ul class="filter">
             <li>
-              <Dropdown @on-click="handleResultChange">
+              <Dropdown placement="bottom-start" @on-click="handleResultChange">
                 <span style="color: var(--lj-primary); font-weight: bold">{{status}}
                   <Icon type="arrow-down-b"></Icon>
                 </span>

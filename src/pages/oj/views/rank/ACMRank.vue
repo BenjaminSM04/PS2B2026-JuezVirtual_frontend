@@ -79,6 +79,7 @@ import api from '@oj/api'
 import Pagination from '@oj/components/Pagination'
 import utils from '@/utils/utils'
 import { RULE_TYPE } from '@/utils/constants'
+import { mobileColumns } from '@/utils/responsive'
 
 export default {
   name: 'acm-rank',
@@ -158,7 +159,8 @@ export default {
                   display: 'inline-block',
                   maxWidth: '200px',
                   fontWeight: '600',
-                  color: '#003B4A'
+                  // Color del tema: el azul petróleo fijo no se leía en modo oscuro.
+                  color: 'var(--lj-primary)'
                 },
 
                 on: {
@@ -322,6 +324,10 @@ export default {
     }
   },
 
+  created () {
+    // Antes de dibujar la tabla: iView no recalcula si el ancho cambia después.
+    mobileColumns(this.columns)
+  },
   mounted () {
     this.getRankData(1)
   },

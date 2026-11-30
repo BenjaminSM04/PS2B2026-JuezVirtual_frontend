@@ -48,6 +48,14 @@ html[data-lizard-theme='dark'] {
   }
   .ivu-card-head p, .ivu-card-head-inner, .title, .el-form-item__label, h1, h2, h3, h4 { color: var(--lj-text); }
   .ivu-menu-item-active { color: #edb7ca; }
+  // Opciones de desplegables y submenús: iview-custom.less les fija #003B4A con !important,
+  // ilegible sobre el fondo oscuro. Al pasar el cursor se mantiene el resaltado verde claro.
+  .ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown .ivu-menu-item,
+  .ivu-select-dropdown .ivu-dropdown-item { color: var(--lj-text) !important; }
+  .ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown .ivu-menu-item:hover,
+  .ivu-menu-horizontal .ivu-menu-submenu .ivu-select-dropdown .ivu-menu-item-active,
+  .ivu-select-dropdown .ivu-dropdown-item:hover,
+  .ivu-select-dropdown .ivu-dropdown-item-selected { color: #003B4A !important; }
   #problem-content p.content, #info ul li p:last-child, .detail-meta b, .stat-summary__value { color: var(--lj-text); }
   #problem-content p.title, #problem-content p.title span, #info ul li p:first-child { color: var(--lj-primary); }
   #info ul li p:first-child, .detail-meta span { color: var(--lj-primary); }

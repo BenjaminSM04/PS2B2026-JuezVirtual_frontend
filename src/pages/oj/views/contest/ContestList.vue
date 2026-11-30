@@ -9,7 +9,7 @@
       <div slot="extra">
         <ul class="filter">
           <li>
-            <Dropdown @on-click="onRuleChange">
+            <Dropdown placement="bottom-start" @on-click="onRuleChange">
               <span>
                 {{query.rule_type === '' ? this.$i18n.t('m.Rule') : this.$i18n.t('m.' + query.rule_type)}}
                 <Icon type="arrow-down-b"></Icon>
@@ -22,7 +22,7 @@
             </Dropdown>
           </li>
           <li>
-            <Dropdown @on-click="onStatusChange">
+            <Dropdown placement="bottom-start" @on-click="onStatusChange">
               <span>{{query.status === '' ? this.$i18n.t('m.Status') : this.$i18n.t('m.' + CONTEST_STATUS_REVERSE[query.status].name.replace(/ /g,"_"))}}
                 <Icon type="arrow-down-b"></Icon>
               </span>
@@ -68,7 +68,7 @@
               </li>
             </ul>
             </Col>
-            <Col :span="4" style="text-align: center">
+            <Col :span="4" class="contest-status-col" style="text-align: center">
             <Tag type="dot" :color="CONTEST_STATUS_REVERSE[contest.status].color" class="contest-status">{{$t('m.' + CONTEST_STATUS_REVERSE[contest.status].name.replace(/ /g, "_"))}}</Tag>
             </Col>
           </Row>
@@ -280,5 +280,20 @@
     font-weight: bold;
     font-size: 22px;
     letter-spacing: 0.5px;
+  }
+
+  // Móvil: sin trofeo, el contenido ocupa todo el ancho y el estado va en una sola línea.
+  @media (max-width: 768px) {
+    #contest-card #contest-list { padding: 0 4px 4px; }
+    #contest-card #contest-list > li {
+      padding: 14px;
+      .trophy { display: none; }
+      .ivu-row-flex { flex-wrap: wrap; }
+      .contest-main { width: 100%; flex: 1 1 100%; }
+      .contest-main .title { font-size: 16px; }
+      .contest-status-col { width: auto; flex: none; margin-top: 10px; text-align: left !important; }
+    }
+    #contest-card #keyword { width: 100%; margin-right: 0; }
+    .contest-status { white-space: nowrap; }
   }
 </style>
