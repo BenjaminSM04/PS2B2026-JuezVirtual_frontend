@@ -3,6 +3,13 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.7] - 2026-12-04
+
+### Concursos y cuentas
+- Clasificación: el engranaje de configuración se abre con un clic y sus opciones (menú, gráfico, actualización automática, modo presentación, CSV) ya no quedan recortadas por la tarjeta.
+- Admin → Usuarios: el campo «Nueva contraseña» del diálogo de edición vuelve a aceptar lo que se escribe, así que el cambio de contraseña se guarda.
+- Inicio de sesión: el campo indica «Usuario o correo».
+
 ## [2.2.6] - 2026-11-30
 
 ### Experiencia

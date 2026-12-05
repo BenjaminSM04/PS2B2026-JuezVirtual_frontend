@@ -3,8 +3,8 @@
     <div slot="title">{{ contest.title }}</div>
     <div slot="extra">
       <screen-full :height="18" :width="18" class="screen-full"></screen-full>
-      <Poptip trigger="hover" placement="left-start">
-        <Icon type="android-settings" size="20"></Icon>
+      <Poptip trigger="click" placement="bottom-end" transfer popper-class="rank-settings-popper">
+        <Icon type="android-settings" size="20" class="rank-settings-icon" :title="$t('m.Settings')"></Icon>
         <div slot="content" id="switches">
           <p>
             <span>{{$t('m.Menu')}}</span>
@@ -307,6 +307,10 @@
     top: 14px;
     right: 16px;
     z-index: 1000;
+  }
+
+  .rank-settings-icon {
+    cursor: pointer;
   }
 
   .screen-full {

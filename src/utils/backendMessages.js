@@ -44,7 +44,7 @@ const EXACT = {
   'Invalid spj': 'El juez especial no es válido.',
   'Invalid token': 'El enlace no es válido o ya fue usado.',
   'Invalid two factor verification code': 'El código de verificación en dos pasos es incorrecto.',
-  'Invalid username or password': 'Usuario o contraseña incorrectos.',
+  'Invalid username or password': 'Usuario, correo o contraseña incorrectos.',
   'Invalid field': 'Hay un campo no válido.',
   'Limit is needed': 'Falta el parámetro de límite.',
   'Network error': 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.',
