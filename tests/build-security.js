@@ -54,4 +54,23 @@ assert.strictEqual(decodeUri('%E0%A4%A'), '��%A')
 const decodeStarted = Date.now()
 decodeUri('%E0'.repeat(20000) + '%')
 assert(Date.now() - decodeStarted < 3000, 'El respaldo de decodificación es lineal')
-console.log('Backports de Babel, HTML, rutas, mapas CSS y URI: OK')
+// LIZARD_LOCALE_ALLOWLIST: los métodos de vue-i18n rechazan locales fuera de la lista publicada.
+{
+  const Vue = require('vue')
+  const VueI18n = require('vue-i18n')
+  Vue.use(VueI18n)
+  const source = fs.readFileSync(path.join(__dirname, '../src/i18n/localeGuard.js'), 'utf8').replace('export function', 'function')
+  const guardLocales = new Function(source + '; return guardLocales')()
+  const i18n = new VueI18n({locale: 'es-LA', messages: {'es-LA': {m: {}}}})
+  const check = guardLocales(i18n, ['es-LA', 'en-US'])
+  for (const locale of ['__proto__', 'constructor', 'toString', undefined]) {
+    assert.throws(() => i18n.mergeLocaleMessage(locale, {polluted: 'si'}), locale)
+    assert.throws(() => i18n.mergeDateTimeFormat(locale, {keys: {}}), locale)
+    assert.throws(() => i18n.mergeNumberFormat(locale, {keys: {}}), locale)
+    assert.throws(() => check(locale), locale)
+  }
+  assert.strictEqual({}.polluted, undefined, 'Object.prototype intacto')
+  i18n.mergeLocaleMessage('en-US', {m: {Hola: 'Hello'}})
+  assert.strictEqual(i18n.t('m.Hola', 'en-US'), 'Hello')
+}
+console.log('Backports de Babel, HTML, rutas, mapas CSS, URI e idiomas: OK')

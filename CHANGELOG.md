@@ -10,6 +10,9 @@ Las entradas describen funciones implementadas; no acreditan un despliegue.
 - Admin → Usuarios: el campo «Nueva contraseña» del diálogo de edición vuelve a aceptar lo que se escribe, así que el cambio de contraseña se guarda.
 - Inicio de sesión: el campo indica «Usuario o correo».
 
+### Seguridad
+- Dependencias de compilación: cross-spawn 7.1.1, ws 5.2.8 y http-proxy-middleware 2.0.12. Los idiomas solo aceptan los publicados (vue-i18n 7). Excepciones de los avisos sin parche revisadas en `docs/seguridad`.
+
 ## [2.2.6] - 2026-11-30
 
 ### Experiencia
