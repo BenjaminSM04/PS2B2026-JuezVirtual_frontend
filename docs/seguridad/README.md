@@ -15,11 +15,13 @@ detiene la instalación. `--ignore-scripts` no sirve para producir una entrega.
 | Dependencia | Tratamiento comprobado |
 | --- | --- |
 | Babel traverse 6.26 | Desactiva toda evaluación estática de llamadas. La transformación conserva su semántica; puede perder una optimización. Regresión del exploit de ejecución de código. |
-| HTML minifier 3.5 | Desactiva fragmentos personalizados, origen del ReDoS. Prueba de rechazo acotado y HTML normal. |
+| HTML minifier 3.5 | Desactiva fragmentos personalizados, origen del ReDoS. Prueba de rechazo acotado y HTML normal. El aviso del 04/12/2026 (bloques `htmlmin:ignore` y espacios en fragmentos) solo afecta a la compilación de nuestras plantillas, que son código confiable; el minificador no está en la imagen final. |
 | PostCSS 5/6/8.4 | Impide carga implícita de ficheros `.map` desde comentarios CSS. Conserva inline y `prev` de configuración de confianza. Regresión en todas las copias instaladas. |
-| Webpack dev middleware 1.12 | Valida prefijo y confinamiento de la ruta decodificada al directorio de salida; pruebas de recorrido y colisión de prefijo. El servidor solo escucha loopback. |
+| Webpack dev middleware 1.12 | Valida prefijo y confinamiento de la ruta decodificada al directorio de salida; pruebas de recorrido y colisión de prefijo. Cubre también el aviso de `publicPath` sin barra final (`/assets../secret`, revisado el 04/12/2026). El servidor solo escucha loopback. |
+| Vue I18n 7.8 | Los métodos `set*`/`merge*` de mensajes y formatos y `setLanguage` solo aceptan los idiomas publicados (`LIZARD_LOCALE_ALLOWLIST`); `__proto__`, `constructor` y similares se rechazan. La aplicación no llama a `merge*` y el idioma sale de una lista cerrada. Prueba de contaminación de prototipos. |
+| Cross-spawn, ws, http-proxy-middleware | Actualizados a 7.1.1, 5.2.8 y 2.0.12 (04/12/2026). |
 
-La excepción por cada aviso es temporal hasta **29/12/2026** (revisada el 29/11/2026), responsable
+La excepción por cada aviso es temporal hasta **29/12/2026** (revisada el 29/11/2026 y ampliada el 04/12/2026), responsable
 BenjaminSM04; está acotada por ID, versión y ruta. `node build/audit-dependencies.js`
 ejecuta la auditoría completa, rechaza alertas altas/críticas desconocidas o vencidas
 y exige regresiones e integridad. No modifica el resultado bruto del escáner.

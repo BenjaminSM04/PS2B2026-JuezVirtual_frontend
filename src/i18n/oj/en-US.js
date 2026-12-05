@@ -221,7 +221,7 @@ export const m = {
   Sessions: 'Sessions',
   Two_Factor_Authentication: 'Two Factor Authentication',
   // Login.vue
-  LoginUsername: 'Username',
+  LoginUsername: 'Username or email',
   LoginPassword: 'Password',
   TFA_Code: 'Code from your TFA app',
   TFA_Required_Prompt: 'Your account has two-factor authentication. Enter the code from your app and sign in again.',

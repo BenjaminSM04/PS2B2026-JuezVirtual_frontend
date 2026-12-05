@@ -423,9 +423,10 @@
       openUserDialog (id) {
         this.showUserDialog = true
         api.getUser(id).then(res => {
-          this.user = res.data.data
-          this.user.password = ''
-          this.user.real_tfa = this.user.two_factor_auth
+          // password y real_tfa no vienen del backend: se crean antes de asignar
+          // para que Vue los vuelva reactivos (si no, el campo de contraseña no acepta lo escrito)
+          const data = res.data.data
+          this.user = Object.assign({}, data, {password: '', real_tfa: data.two_factor_auth})
         })
       },
       // 获取用户列表

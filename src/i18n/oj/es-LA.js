@@ -209,7 +209,7 @@ export const m = {
   Sessions: 'Sesiones',
   Two_Factor_Authentication: 'Autenticación de Dos Factores',
   // Login.vue
-  LoginUsername: 'Nombre de Usuario',
+  LoginUsername: 'Usuario o correo',
   LoginPassword: 'Contraseña',
   TFA_Code: 'Código de tu app 2FA',
   TFA_Required_Prompt: 'Tu cuenta tiene verificación en dos pasos. Ingresá el código de tu app y volvé a iniciar sesión.',
