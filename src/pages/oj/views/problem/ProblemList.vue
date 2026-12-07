@@ -82,16 +82,33 @@
         <Panel :padding="10">
           <div slot="title" class="taglist-title">{{ $t('m.Tags') }}</div>
           <p v-if="!tagList.length" class="settings-hint">{{ $t('m.V2_No_Tags') }}</p>
-          <Button
-            v-for="tag in tagList"
-            :key="tag.name"
-            @click="filterByTag(tag.name)"
-            type="ghost"
-            :disabled="query.tag === tag.name"
-            shape="circle"
-            class="tag-btn"
-            >{{ tag.name }}
-          </Button>
+          <template v-else>
+            <!-- Etiqueta activa con ✕ para quitar el filtro sin buscarla en la lista. -->
+            <div v-if="query.tag" class="tag-selected">
+              <span class="tag-selected__label">{{ $t('m.V2_Tag_Selected') }}</span>
+              <button type="button" class="tag-chip tag-chip--active" @click="filterByTag('')"
+                      :title="$t('m.V2_Tag_Clear', {tag: query.tag})" :aria-label="$t('m.V2_Tag_Clear', {tag: query.tag})">
+                {{ query.tag }} <span class="tag-chip__x" aria-hidden="true">✕</span>
+              </button>
+            </div>
+            <Input v-if="tagList.length > 8" v-model="tagSearch" size="small" class="tag-search" icon="ios-search"
+                   :placeholder="$t('m.V2_Tag_Search')" :maxlength="40" clearable/>
+            <!-- Con muchas etiquetas la columna se volvía larguísima: la caja se recorta y se expande a pedido. -->
+            <div class="tag-box" :class="{'tag-box--clamped': !tagsExpanded && !tagSearch && tagList.length > collapsedTagCount, 'tag-box--open': tagsExpanded || tagSearch}">
+              <button v-for="tag in visibleTags" :key="tag.name" type="button"
+                      class="tag-chip" :class="{'tag-chip--active': query.tag === tag.name}"
+                      :aria-pressed="String(query.tag === tag.name)"
+                      @click="filterByTag(query.tag === tag.name ? '' : tag.name)">
+                {{ tag.name }}<span v-if="query.tag === tag.name" class="tag-chip__x" aria-hidden="true"> ✕</span>
+              </button>
+              <p v-if="!visibleTags.length" class="settings-hint">{{ $t('m.V2_Tag_None_Match') }}</p>
+            </div>
+            <button v-if="!tagSearch && tagList.length > collapsedTagCount" type="button" class="tag-toggle"
+                    :aria-expanded="String(tagsExpanded)" @click="tagsExpanded = !tagsExpanded">
+              {{ tagsExpanded ? $t('m.V2_Tag_Show_Less') : $t('m.V2_Tag_Show_All', {count: tagList.length}) }}
+              <Icon :type="tagsExpanded ? 'chevron-up' : 'chevron-down'"></Icon>
+            </button>
+          </template>
 
           <Button long id="pick-one" @click="pickone">
             <Icon type="shuffle"></Icon>
@@ -120,6 +137,9 @@ export default {
   data () {
     return {
       tagList: [],
+      tagSearch: '',
+      tagsExpanded: false,
+      collapsedTagCount: 12,
       problemTableColumns: [
         {
           title: '#',
@@ -321,6 +341,7 @@ export default {
       }
     },
     onReset () {
+      this.tagSearch = ''
       this.$router.push({ name: 'problem-list' })
     },
     pickone () {
@@ -331,6 +352,10 @@ export default {
     }
   },
   computed: {
+    visibleTags () {
+      const term = this.tagSearch.trim().toLowerCase()
+      return term ? this.tagList.filter(tag => tag.name.toLowerCase().includes(term)) : this.tagList
+    },
     ...mapGetters(['isAuthenticated'])
   },
   watch: {
@@ -375,9 +400,76 @@ export default {
   color: var(--lj-text);
 }
 
-.tag-btn {
-  margin-right: 5px;
+.tag-selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 10px;
+  &__label {
+    font-size: 12px;
+    color: var(--lj-muted);
+  }
+}
+
+.tag-search {
+  margin-bottom: 10px;
+}
+
+.tag-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  &--clamped {
+    max-height: 152px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+    mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  }
+  &--open {
+    max-height: 340px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+}
+
+.tag-chip {
+  border: 1px solid var(--lj-border);
+  background: var(--lj-surface);
+  color: var(--lj-text);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+  &:hover {
+    border-color: var(--lj-primary);
+  }
+  &--active {
+    background: var(--lj-rose);
+    border-color: var(--lj-primary);
+    color: var(--lj-primary);
+    font-weight: 650;
+  }
+  &__x {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+}
+
+.tag-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  border: 0;
+  background: none;
+  color: var(--lj-primary);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 0;
 }
 
 #pick-one {

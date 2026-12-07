@@ -361,5 +361,6 @@ export const m = {
   Real_Name_Format_Error: 'El nombre real debe tener de 3 a 50 caracteres: solo letras, espacios, apóstrofos, puntos y guiones.',
   Email_Max_Length: 'El correo no puede tener más de 50 caracteres.',
   Password_Max_Length: 'La contraseña no puede tener más de 64 caracteres.',
-  Field_Max_Length: 'Máximo {max} caracteres.'
+  Field_Max_Length: 'Máximo {max} caracteres.',
+  Username_or_email_is_required: 'Escribe tu usuario o correo.'
 }
