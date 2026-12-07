@@ -35,10 +35,11 @@
   .empty-state {
     text-align: center;
     padding: 40px 20px;
-    color: fade(@oj-text, 55%);
+    // Variables del tema para que el mensaje se lea también en modo oscuro.
+    color: var(--lj-muted, fade(@oj-text, 55%));
     animation: empty-fade .4s ease-out;
     &__icon {
-      color: fade(@oj-secondary, 70%);
+      color: var(--lj-muted, fade(@oj-secondary, 70%));
     }
     &__message {
       margin: 12px 0 0;

@@ -92,6 +92,8 @@ html .auth-modal .auth-form .auth-link { color: var(--lj-green); font-size: 12px
   box-shadow: none; font-family: inherit; font-size: 14px; max-width: 100%;
 }
 .admin-app .el-input__inner, .oj-app .ivu-input, .auth-modal .ivu-input { height: 42px; }
+/* Los campos miden 42 px: el ícono interno (lupa del buscador) se centra a esa altura en vez de los 32 px de iView. */
+.oj-app .ivu-input-wrapper .ivu-input-icon, .auth-modal .ivu-input-wrapper .ivu-input-icon { height: 42px; line-height: 42px; }
 .admin-app .el-input__inner:focus, .oj-app .ivu-input:focus, .auth-modal .ivu-input:focus { border-color: var(--lj-green); box-shadow: 0 0 0 3px var(--lj-mint); }
 .admin-app .el-form-item__label { color: var(--lj-text); line-height: 1.5; word-break: normal; overflow-wrap: break-word; hyphens: auto; font-size: 13px; font-weight: 600; }
 // Los colores por pantalla dejaban «apagado» en guinda intenso; el estado se lee por color y posición.

@@ -357,5 +357,10 @@ export const m = {
   Open_TFA: 'Activar 2FA',
   Close_TFA: 'Desactivar 2FA',
   Revoke_Session_Confirm: '¿Seguro que quieres revocar la sesión?',
-  Close_TFA_Confirm: 'La autenticación de dos factores protege tu cuenta. ¿Seguro que quieres desactivarla?'
+  Close_TFA_Confirm: 'La autenticación de dos factores protege tu cuenta. ¿Seguro que quieres desactivarla?',
+  Real_Name_Format_Error: 'El nombre real debe tener de 3 a 50 caracteres: solo letras, espacios, apóstrofos, puntos y guiones.',
+  Email_Max_Length: 'El correo no puede tener más de 50 caracteres.',
+  Password_Max_Length: 'La contraseña no puede tener más de 64 caracteres.',
+  Field_Max_Length: 'Máximo {max} caracteres.',
+  Username_or_email_is_required: 'Escribe tu usuario o correo.'
 }

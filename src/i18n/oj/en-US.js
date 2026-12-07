@@ -355,5 +355,10 @@ export const m = {
   Open_TFA: 'Enable 2FA',
   Close_TFA: 'Disable 2FA',
   Revoke_Session_Confirm: 'Are you sure you want to revoke this session?',
-  Close_TFA_Confirm: 'Two-factor authentication helps protect your account. Disable it?'
+  Close_TFA_Confirm: 'Two-factor authentication helps protect your account. Disable it?',
+  Real_Name_Format_Error: 'The real name must be 3 to 50 characters: letters, spaces, apostrophes, dots and hyphens only.',
+  Email_Max_Length: 'The email cannot be longer than 50 characters.',
+  Password_Max_Length: 'The password cannot be longer than 64 characters.',
+  Field_Max_Length: 'At most {max} characters.',
+  Username_or_email_is_required: 'Enter your username or email.'
 }
