@@ -4,7 +4,9 @@ import VueRouter from 'vue-router'
 import { Announcement, Conf, Contest, ContestList, Home, JudgeServer, Login,
   Problem, ProblemList, User, PruneTestCase, Dashboard, ProblemImportOrExport } from './views'
 import NotFound from './views/general/404.vue'
+import {normalizeLocation} from '@/utils/normalizeUrl'
 Vue.use(VueRouter)
+normalizeLocation()
 
 export default new VueRouter({
   mode: 'history',

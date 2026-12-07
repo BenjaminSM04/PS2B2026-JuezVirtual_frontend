@@ -2,17 +2,17 @@
   <div class="auth-form">
     <Form ref="formLogin" :model="formLogin" :rules="ruleLogin">
       <FormItem prop="username">
-        <Input type="text" v-model="formLogin.username" :placeholder="$t('m.LoginUsername')" size="large" @on-enter="handleLogin">
+        <Input type="text" v-model="formLogin.username" :maxlength="64" :placeholder="$t('m.LoginUsername')" size="large" @on-enter="handleLogin">
         <Icon type="ios-person-outline" slot="prepend"></Icon>
         </Input>
       </FormItem>
       <FormItem prop="password">
-        <PasswordInput v-model="formLogin.password" :placeholder="$t('m.LoginPassword')" size="large" @on-enter="handleLogin">
+        <PasswordInput v-model="formLogin.password" :maxlength="128" :placeholder="$t('m.LoginPassword')" size="large" @on-enter="handleLogin">
         <Icon type="ios-locked-outline" slot="prepend"></Icon>
         </PasswordInput>
       </FormItem>
       <FormItem prop="tfa_code" v-if="tfaRequired">
-        <Input v-model="formLogin.tfa_code" :placeholder="$t('m.TFA_Code')">
+        <Input v-model="formLogin.tfa_code" :maxlength="6" :placeholder="$t('m.TFA_Code')">
         <Icon type="ios-lightbulb-outline" slot="prepend"></Icon>
         </Input>
       </FormItem>

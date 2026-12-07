@@ -3,6 +3,19 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.8] - 2026-12-07
+
+### Cuentas
+- Registro: el nombre real es obligatorio y se valida (3 a 50 letras con espacios, apóstrofos, puntos o guiones). Los campos no dejan escribir más de lo permitido: usuario 16, correo 50, nombre real 50, contraseña 64.
+- Perfil, cambio de correo y contraseña, recuperación de contraseña y Admin → Usuarios usan los mismos límites que el servidor. Al importar usuarios se indica la fila con datos no válidos antes de enviar.
+
+### Navegación
+- Una dirección con barras repetidas (por ejemplo `https://sitio//` o `//problem`) dejaba la página en blanco y sin poder usarla: vue-router intentaba cambiar a otra dirección y el navegador lo bloqueaba. Ahora la ruta se limpia antes de cargar la app, y nginx redirige `//ruta` a `/ruta`.
+
+### Modo oscuro
+- Concurso: los nombres y puntajes del «Top del Ranking» y los íconos del menú se leen en modo oscuro; los números del podio usan texto oscuro sobre dorado, plata y bronce.
+- El mensaje «Sin anuncios» (y los demás estados vacíos) usan el color atenuado del tema.
+
 ## [2.2.7] - 2026-12-04
 
 ### Concursos y cuentas

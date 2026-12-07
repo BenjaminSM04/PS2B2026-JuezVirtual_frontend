@@ -121,6 +121,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.real_name"
+                :maxlength="limits.realName"
               />
             </FormItem>
 
@@ -131,6 +132,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.school"
+                :maxlength="limits.school"
               />
             </FormItem>
 
@@ -141,6 +143,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.major"
+                :maxlength="limits.major"
               />
             </FormItem>
 
@@ -182,6 +185,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.mood"
+                :maxlength="limits.mood"
               />
             </FormItem>
 
@@ -192,6 +196,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.blog"
+                :maxlength="limits.url"
               />
             </FormItem>
 
@@ -202,6 +207,7 @@
               <Input
                 class="custom-input"
                 v-model="formProfile.github"
+                :maxlength="limits.url"
               />
             </FormItem>
 
@@ -222,6 +228,7 @@ import utils from '@/utils/utils'
 import VueCropper from 'vue-cropper/src/vue-cropper.vue'
 import {types} from '@/store'
 import {languages} from '@/i18n'
+import {LIMITS, maxLengthRule, normalizeRealName, realNameValidator} from '@/utils/accountRules'
 
 export default {
   components: {
@@ -244,6 +251,7 @@ export default {
       },
 
       languages: languages,
+      limits: LIMITS,
 
       formProfile: {
         real_name: '',
@@ -258,8 +266,7 @@ export default {
       rules: {
         real_name: [
           {
-            required: true,
-            message: 'El nombre es obligatorio',
+            validator: realNameValidator(this.$i18n),
             trigger: 'blur'
           }
         ],
@@ -269,7 +276,8 @@ export default {
             required: true,
             message: 'La universidad es obligatoria',
             trigger: 'blur'
-          }
+          },
+          maxLengthRule(this.$i18n, LIMITS.school)
         ],
 
         major: [
@@ -277,8 +285,10 @@ export default {
             required: true,
             message: 'La carrera es obligatoria',
             trigger: 'blur'
-          }
+          },
+          maxLengthRule(this.$i18n, LIMITS.major)
         ],
+        mood: [maxLengthRule(this.$i18n, LIMITS.mood)],
 
         github: [
           {
@@ -431,7 +441,7 @@ export default {
 
         let updateData =
           utils.filterEmptyValue(
-            Object.assign({}, this.formProfile)
+            Object.assign({}, this.formProfile, {real_name: normalizeRealName(this.formProfile.real_name)})
           )
 
         api.updateProfile(updateData).then(res => {

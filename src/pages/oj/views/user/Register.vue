@@ -2,22 +2,22 @@
 <div class="auth-form">
     <Form ref="formRegister" :model="formRegister" :rules="ruleRegister">
       <FormItem prop="username">
-        <Input type="text" v-model.trim="formRegister.username" :placeholder="$t('m.RegisterUsername')" size="large" @on-enter="handleRegister">
+        <Input type="text" v-model.trim="formRegister.username" :maxlength="limits.username" :placeholder="$t('m.RegisterUsername')" size="large" @on-enter="handleRegister">
         <Icon type="ios-person-outline" slot="prepend"></Icon>
         </Input>
       </FormItem>
       <FormItem prop="email">
-        <Input v-model.trim="formRegister.email" :placeholder="$t('m.Email_Address')" size="large" @on-enter="handleRegister">
+        <Input v-model.trim="formRegister.email" type="email" :maxlength="limits.email" :placeholder="$t('m.Email_Address')" size="large" @on-enter="handleRegister">
         <Icon type="ios-email-outline" slot="prepend"></Icon>
         </Input>
       </FormItem>
       <FormItem prop="real_name">
-        <Input type="text" v-model.trim="formRegister.real_name" :placeholder="$t('m.Real_Name')" size="large" @on-enter="handleRegister">
+        <Input type="text" v-model.trim="formRegister.real_name" :maxlength="limits.realName" autocomplete="name" :placeholder="$t('m.Real_Name')" size="large" @on-enter="handleRegister">
         <Icon type="ios-contact-outline" slot="prepend"></Icon>
         </Input>
       </FormItem>
       <FormItem prop="password">
-        <PasswordInput v-model="formRegister.password" autocomplete="new-password" :placeholder="$t('m.Password')" size="large" @on-enter="handleRegister">
+        <PasswordInput v-model="formRegister.password" :maxlength="limits.password" autocomplete="new-password" :placeholder="$t('m.Password')" size="large" @on-enter="handleRegister">
           <Icon type="ios-locked-outline" slot="prepend"></Icon>
         </PasswordInput>
         <div class="password-strength" v-if="formRegister.password"> <!-- Nuevo -->
@@ -29,14 +29,14 @@
         </div> <!-- Hasta acá -->
       </FormItem>
       <FormItem prop="passwordAgain">
-        <PasswordInput v-model="formRegister.passwordAgain" autocomplete="new-password" :placeholder="$t('m.Password_Again')" size="large" @on-enter="handleRegister">
+        <PasswordInput v-model="formRegister.passwordAgain" :maxlength="limits.password" autocomplete="new-password" :placeholder="$t('m.Password_Again')" size="large" @on-enter="handleRegister">
           <Icon type="ios-locked-outline" slot="prepend"></Icon>
         </PasswordInput>
       </FormItem>
       <FormItem prop="captcha">
         <div class="oj-captcha" >
           <div class="oj-captcha-code" >
-            <Input v-model.trim="formRegister.captcha" :placeholder="$t('m.Captcha')" size="large" @on-enter="handleRegister">
+            <Input v-model.trim="formRegister.captcha" :maxlength="limits.captcha" :placeholder="$t('m.Captcha')" size="large" @on-enter="handleRegister">
             <Icon type="ios-lightbulb-outline" slot="prepend"></Icon>
             </Input>
           </div>
@@ -70,6 +70,7 @@
   import PasswordInput from '@/components/PasswordInput.vue'
   import CaptchaButton from '@/components/CaptchaButton.vue'
   import { FormMixin } from '@oj/components/mixins'
+  import { LIMITS, normalizeRealName, realNameValidator } from '@/utils/accountRules'
 
   export default {
     components: {PasswordInput, CaptchaButton},
@@ -108,7 +109,9 @@
       const CheckEmailFormat = (rule, value, callback) => {
         // Valida: usuario @ dominio . extensión(mínimo 2 letras)
         const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
-        if (!emailRegex.test(value)) {
+        if (value && value.length > LIMITS.email) {
+          callback(new Error(this.$i18n.t('m.Email_Max_Length')))
+        } else if (!emailRegex.test(value)) {
           callback(new Error(this.$i18n.t('m.Email_format_error')))
         } else {
           callback()
@@ -119,11 +122,13 @@
       const SPECIAL_CHARS = `!@#$%^&*()_+\\-=\\[\\]{};':",.<>/?\\\\|\`~`
       const CheckPassword = (rule, value, callback) => {
         const passwordRegex = new RegExp(
-          `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,}$`
+          `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,64}$`
         )
 
         if (value === '') {
           callback(new Error(this.$t('m.Password_is_required')))
+        } else if (value.length > LIMITS.password) {
+          callback(new Error(this.$t('m.Password_Max_Length')))
         } else if (!passwordRegex.test(value)) {
           callback(new Error(this.$t('m.Password_complexity_error')))
         } else {
@@ -146,6 +151,7 @@
       }
 
       return {
+        limits: LIMITS,
         btnRegisterLoading: false,
         formRegister: {
           username: '',
@@ -171,6 +177,9 @@
             {required: true, message: this.$i18n.t('m.Email_is_required'), trigger: 'blur'},
             {validator: CheckEmailFormat, trigger: 'blur'},
             {validator: CheckEmailNotExist, trigger: 'blur'}
+          ],
+          real_name: [
+            {validator: realNameValidator(this.$i18n), trigger: 'blur'}
           ],
           password: [
             {required: true, message: this.$i18n.t('m.Password_is_required'), trigger: 'blur'},
@@ -198,6 +207,7 @@
         this.validateForm('formRegister').then(valid => {
           let formData = Object.assign({}, this.formRegister)
           delete formData['passwordAgain']
+          formData.real_name = normalizeRealName(formData.real_name)
           this.btnRegisterLoading = true
           api.register(formData).then(res => {
             this.$success(this.$i18n.t('m.Thanks_for_registering'))

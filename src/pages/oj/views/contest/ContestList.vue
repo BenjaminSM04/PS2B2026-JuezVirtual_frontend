@@ -203,7 +203,7 @@
   }
 
   .filter .ivu-dropdown {
-    color: #7B1E3A;
+    color: var(--lj-primary);
     font-weight: bold;
   }
 

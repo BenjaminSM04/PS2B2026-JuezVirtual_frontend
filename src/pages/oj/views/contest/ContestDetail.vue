@@ -471,12 +471,13 @@
     }
   }
 
+  // Íconos del menú con el color de marca del tema (el guindo fijo no se veía en modo oscuro).
   #contest-menu .ivu-icon {
-    color: @oj-guindo;
+    color: var(--lj-primary);
   }
 
   #contest-menu .ivu-menu-item-active .ivu-icon {
-    color: #6D6E71;
+    color: var(--lj-muted);
   }
 
   .contest-timer {
@@ -640,7 +641,7 @@
     align-items: center;
     gap: 12px;
     padding: 12px 20px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 1px solid var(--lj-border);
 
     &:last-child {
       border-bottom: none;
@@ -653,28 +654,30 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #e6e9ed;
-      color: #2c3e50;
+      background: var(--lj-soft);
+      color: var(--lj-text);
       font-weight: 700;
       font-size: 13px;
       flex-shrink: 0;
     }
 
-    .rank-pos-1 { background: #f1c40f; color: #fff; }
-    .rank-pos-2 { background: #bdc3c7; color: #fff; }
-    .rank-pos-3 { background: #cd7f32; color: #fff; }
+    // Texto oscuro sobre dorado, plata y bronce: el blanco no tenía contraste suficiente.
+    .rank-pos-1 { background: #f1c40f; color: #1f2a24; }
+    .rank-pos-2 { background: #bdc3c7; color: #1f2a24; }
+    .rank-pos-3 { background: #cd7f32; color: #1f2a24; }
 
     .rank-name {
       flex: 1;
       font-weight: 600;
-      color: #2c3e50;
+      // Colores del tema: en modo oscuro el gris azulado fijo no se leía.
+      color: var(--lj-text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .rank-score {
-      color: @oj-guindo;
+      color: var(--lj-primary);
       font-weight: 700;
       font-size: 14px;
     }
@@ -688,7 +691,7 @@
 
   li {
     padding: 12px 20px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 1px solid var(--lj-border);
     cursor: pointer;
     transition: background-color 0.15s;
 
