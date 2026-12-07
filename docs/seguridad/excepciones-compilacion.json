@@ -169,7 +169,7 @@
         "webpack>watchpack>watchpack-chokidar2>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
         "webpack>watchpack>watchpack-chokidar2>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component"
       ],
-      "expires": "2026-12-05",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_LINEAR_URI_DECODE",
       "test": "tests/build-security.js"
