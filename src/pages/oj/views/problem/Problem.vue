@@ -285,6 +285,9 @@
   import {getDefaultTemplate} from '@/utils/defaultTemplates'
   import {isNotFoundError, goNotFound} from '@/utils/backendMessages'
 
+  // Último lenguaje elegido en el editor: se usa al abrir un problema sin código guardado.
+  const LAST_LANGUAGE_KEY = 'lizard-last-language'
+
   // 只显示这些状态的图形占用
   const filtedStatus = ['-1', '-2', '0', '1', '2', '3', '4', '8']
 
@@ -384,14 +387,9 @@
           if (this.code !== '') {
             return
           }
-          // try to load problem template, fall back to language default
-          this.language = this.problem.languages[0]
-          let template = this.problem.template
-          if (template && template[this.language]) {
-            this.code = template[this.language]
-          } else {
-            this.code = getDefaultTemplate(this.language)
-          }
+          // Sin código guardado: último lenguaje usado o C++ (con C por defecto muchos enviaban C++ como C).
+          this.language = this.initialLanguage(this.problem.languages)
+          this.code = this.templateFor(this.language)
         }, (res) => {
           this.$Loading.error()
           if (this.$route.fullPath === routePath && isNotFoundError(res)) goNotFound(this.$router, 'problem')
@@ -445,15 +443,28 @@
       handleRoute (route) {
         this.$router.push(route)
       },
+      templateFor (language) {
+        let template = this.problem.template
+        return (template && template[language]) || getDefaultTemplate(language)
+      },
+      initialLanguage (languages) {
+        let last = null
+        try {
+          last = window.localStorage.getItem(LAST_LANGUAGE_KEY)
+        } catch (e) {}
+        if (last && languages.indexOf(last) !== -1) return last
+        return languages.indexOf('C++') !== -1 ? 'C++' : languages[0]
+      },
       onChangeLang (newLang) {
-        if (this.code.trim() === '') {
-          if (this.problem.template && this.problem.template[newLang]) {
-            this.code = this.problem.template[newLang]
-          } else {
-            this.code = getDefaultTemplate(newLang)
-          }
+        // Si el código sigue siendo la plantilla del lenguaje anterior (o está vacío), se cambia por la del nuevo.
+        let code = this.code.trim()
+        if (code === '' || code === this.templateFor(this.language).trim()) {
+          this.code = this.templateFor(newLang)
         }
         this.language = newLang
+        try {
+          window.localStorage.setItem(LAST_LANGUAGE_KEY, newLang)
+        } catch (e) {}
       },
       onChangeTheme (newTheme) {
         this.theme = newTheme
@@ -462,12 +473,7 @@
         this.$Modal.confirm({
           content: this.$i18n.t('m.Are_you_sure_you_want_to_reset_your_code'),
           onOk: () => {
-            let template = this.problem.template
-            if (template && template[this.language]) {
-              this.code = template[this.language]
-            } else {
-              this.code = getDefaultTemplate(this.language)
-            }
+            this.code = this.templateFor(this.language)
           }
         })
       },

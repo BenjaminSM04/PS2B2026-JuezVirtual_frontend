@@ -6,7 +6,7 @@ export const DEFAULT_TEMPLATES = {
   'C': `#include <stdio.h>
 
 int main() {
-    // Escribe tu codigo aqui
+    // Escribe tu código aquí
     return 0;
 }
 `,
@@ -17,7 +17,7 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    // Escribe tu codigo aqui
+    // Escribe tu código aquí
 
     return 0;
 }
@@ -27,7 +27,7 @@ int main() {
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        // Escribe tu codigo aqui
+        // Escribe tu código aquí
         sc.close();
     }
 }
@@ -36,7 +36,7 @@ public class Main {
 input = sys.stdin.readline
 
 def main():
-    # Escribe tu codigo aqui
+    # Escribe tu código aquí
     pass
 
 if __name__ == "__main__":
@@ -45,7 +45,7 @@ if __name__ == "__main__":
   'Python2': `import sys
 
 def main():
-    # Escribe tu codigo aqui
+    # Escribe tu código aquí
     pass
 
 if __name__ == "__main__":
@@ -56,9 +56,13 @@ if __name__ == "__main__":
 import "fmt"
 
 func main() {
-    // Escribe tu codigo aqui
+    // Escribe tu código aquí
     _ = fmt.Println
 }
+`,
+  'JavaScript': `const lines = require('fs').readFileSync(0, 'utf8').split('\\n')
+
+// Escribe tu código aquí
 `
 }
 

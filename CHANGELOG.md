@@ -3,6 +3,14 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.9] - 2026-12-07
+
+### Informe QA prod 2.2.8
+- Editor: al cambiar de lenguaje, si el código sigue siendo la plantilla, se reemplaza por la del lenguaje nuevo (antes quedaba siempre la de C). Se añade plantilla de JavaScript y los comentarios dicen «Escribe tu código aquí».
+- El editor abre con el último lenguaje usado; la primera vez, con C++ en lugar de C (muchos errores de compilación en C eran código C++).
+- Ranking del concurso: el gráfico usa colores del modo oscuro (ejes, leyenda, título y capa de carga) y cambia al alternar el tema.
+- Cambiar de idioma sin recargar actualiza los mensajes de validación de los formularios (inicio de sesión, registro, recuperación, perfil y cuenta) y el título de la pestaña.
+
 ## [2.2.8] - 2026-12-07
 
 ### Cuentas
