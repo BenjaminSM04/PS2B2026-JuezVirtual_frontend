@@ -3,6 +3,7 @@ import ScreenFull from '@admin/components/ScreenFull.vue'
 import { mapGetters, mapState } from 'vuex'
 import { types } from '@/store'
 import { CONTEST_STATUS } from '@/utils/constants'
+import { chartThemeOptions, loadingOptions, watchTheme } from '@/utils/chartTheme'
 
 export default {
   components: {
@@ -13,10 +14,13 @@ export default {
       refreshFunc: null,
       autoRefresh: true,
       refreshInterval: 10000,
-      presentationMode: false
+      presentationMode: false,
+      stopWatchingTheme: null
     }
   },
   mounted () {
+    this.applyChartTheme()
+    this.stopWatchingTheme = watchTheme(() => this.applyChartTheme())
     // Start the live refresh automatically for ongoing contests so the
     // ranking chart keeps updating on its own while it is projected.
     if (this.refreshDisabled) {
@@ -27,10 +31,16 @@ export default {
     }
   },
   methods: {
+    applyChartTheme () {
+      // Ejes, leyenda y título legibles en modo oscuro (BUG-014 del informe QA).
+      if (this.$refs.chart && this.options) {
+        this.$refs.chart.mergeOptions(chartThemeOptions(this.options))
+      }
+    },
     getContestRankData (page = 1, refresh = false) {
       let offset = (page - 1) * this.limit
       if (this.showChart && !refresh) {
-        this.$refs.chart.showLoading({maskColor: 'rgba(250, 250, 250, 0.8)'})
+        this.$refs.chart.showLoading(loadingOptions())
       }
       let params = {
         offset,
@@ -148,5 +158,6 @@ export default {
   },
   beforeDestroy () {
     clearInterval(this.refreshFunc)
+    if (this.stopWatchingTheme) this.stopWatchingTheme()
   }
 }

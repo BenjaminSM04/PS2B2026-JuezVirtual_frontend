@@ -188,6 +188,7 @@ export default {
     },
     handleLanguageChange (lang) {
       setLanguage(lang)
+      this.$store.dispatch('refreshDomTitle')
     },
     checkScreen () {
       this.isMobile = window.innerWidth <= 1120

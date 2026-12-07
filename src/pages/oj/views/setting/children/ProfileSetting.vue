@@ -229,11 +229,13 @@ import VueCropper from 'vue-cropper/src/vue-cropper.vue'
 import {types} from '@/store'
 import {languages} from '@/i18n'
 import {LIMITS, maxLengthRule, normalizeRealName, realNameValidator} from '@/utils/accountRules'
+import { FormMixin } from '@oj/components/mixins'
 
 export default {
   components: {
     VueCropper
   },
+  mixins: [FormMixin],
 
   data () {
     return {
