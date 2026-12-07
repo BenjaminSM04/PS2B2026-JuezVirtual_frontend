@@ -250,7 +250,7 @@ export default {
     }
 
     /deep/ .el-upload__tip {
-      color: fade(@oj-secondary, 90%);
+      color: var(--lj-muted);
       font-size: 13px;
       margin-top: 8px;
     }

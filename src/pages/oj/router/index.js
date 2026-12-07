@@ -6,8 +6,10 @@ import {STORAGE_KEY} from '@/utils/constants'
 import {sync} from 'vuex-router-sync'
 import {types, default as store} from '../../../store'
 import i18n from '@/i18n'
+import {normalizeLocation} from '@/utils/normalizeUrl'
 
 Vue.use(VueRouter)
+normalizeLocation()
 
 const router = new VueRouter({
   mode: 'history',

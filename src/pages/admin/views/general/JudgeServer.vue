@@ -144,6 +144,8 @@
 </script>
 
 <style lang="less" scoped>
+// El token es una cadena larga sin espacios: en pantallas angostas se salía del panel.
+code { word-break: break-all; white-space: normal; }
   .tag-green {
     background-color: #BDF2D4 !important;
     color: #1f5c48 !important;

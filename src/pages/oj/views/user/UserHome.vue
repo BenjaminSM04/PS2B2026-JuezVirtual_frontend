@@ -213,4 +213,11 @@
       }
     }
   }
+
+  // Móvil: la tarjeta tenía 100 px de relleno por lado y al contenido le quedaban ~90 px.
+  @media (max-width: 768px) {
+    .container { width: 94%; margin-top: 120px; }
+    .container /deep/ .ivu-card-body { padding: 70px 16px 80px !important; }
+    .container #problems { padding-left: 0; padding-right: 0; font-size: 16px; }
+  }
 </style>

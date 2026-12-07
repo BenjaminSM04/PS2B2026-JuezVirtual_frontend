@@ -6,7 +6,7 @@
         <div slot="extra">
           <ul class="filter">
             <li>
-              <Dropdown @on-click="handleResultChange">
+              <Dropdown placement="bottom-start" @on-click="handleResultChange">
                 <span style="color: var(--lj-primary); font-weight: bold">{{status}}
                   <Icon type="arrow-down-b"></Icon>
                 </span>
@@ -49,6 +49,7 @@
   import utils from '@/utils/utils'
   import time from '@/utils/time'
   import Pagination from '@/pages/oj/components/Pagination'
+  import { mobileColumns } from '@/utils/responsive'
 
   export default {
     name: 'submissionList',
@@ -182,6 +183,10 @@
         JUDGE_STATUS: '',
         rejudge_column: false
       }
+    },
+    created () {
+      // En móvil la tabla se desplaza en lugar de partir el texto letra por letra.
+      mobileColumns(this.columns, 120)
     },
     mounted () {
       this.init()
@@ -355,6 +360,8 @@
   .flex-container {
     #main {
       flex: auto;
+      // Sin min-width la tabla ancha de móvil estiraba la página en lugar de desplazarse.
+      min-width: 0;
       margin-right: 18px;
       .filter {
         margin-right: -10px;
@@ -413,6 +420,9 @@
     background-color: #B2FFD9 !important; 
     border: 1px solid #B2FFD9 !important;
     color: black !important;
+  }
+  @media (max-width: 768px) {
+    .flex-container #main { margin-right: 0; }
   }
 </style>
 

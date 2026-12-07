@@ -221,7 +221,7 @@ export const m = {
   Sessions: 'Sessions',
   Two_Factor_Authentication: 'Two Factor Authentication',
   // Login.vue
-  LoginUsername: 'Username',
+  LoginUsername: 'Username or email',
   LoginPassword: 'Password',
   TFA_Code: 'Code from your TFA app',
   TFA_Required_Prompt: 'Your account has two-factor authentication. Enter the code from your app and sign in again.',
@@ -355,5 +355,9 @@ export const m = {
   Open_TFA: 'Enable 2FA',
   Close_TFA: 'Disable 2FA',
   Revoke_Session_Confirm: 'Are you sure you want to revoke this session?',
-  Close_TFA_Confirm: 'Two-factor authentication helps protect your account. Disable it?'
+  Close_TFA_Confirm: 'Two-factor authentication helps protect your account. Disable it?',
+  Real_Name_Format_Error: 'The real name must be 3 to 50 characters: letters, spaces, apostrophes, dots and hyphens only.',
+  Email_Max_Length: 'The email cannot be longer than 50 characters.',
+  Password_Max_Length: 'The password cannot be longer than 64 characters.',
+  Field_Max_Length: 'At most {max} characters.'
 }

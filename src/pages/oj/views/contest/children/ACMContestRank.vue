@@ -3,8 +3,8 @@
     <div slot="title">{{ contest.title }}</div>
     <div slot="extra">
       <screen-full :height="18" :width="18" class="screen-full"></screen-full>
-      <Poptip trigger="hover" placement="left-start">
-        <Icon type="android-settings" size="20"></Icon>
+      <Poptip trigger="click" placement="bottom-end" transfer popper-class="rank-settings-popper">
+        <Icon type="android-settings" size="20" class="rank-settings-icon" :title="$t('m.Settings')"></Icon>
         <div slot="content" id="switches">
           <p>
             <span>{{$t('m.Menu')}}</span>
@@ -70,6 +70,7 @@
   import ContestRankMixin from './contestRankMixin'
   import time from '@/utils/time'
   import utils from '@/utils/utils'
+  import { mobileColumns, isMobile } from '@/utils/responsive'
 
   export default {
     name: 'acm-contest-rank',
@@ -209,6 +210,10 @@
         }
       }
     },
+    created () {
+      // Antes de dibujar la tabla: iView no recalcula si el ancho cambia después.
+      mobileColumns(this.columns)
+    },
     mounted () {
       this.contestID = this.$route.params.contestID
       this.getContestRankData(1)
@@ -301,7 +306,7 @@
           this.columns.push({
             align: 'center',
             key: problem.id,
-            width: problems.length > 15 ? 80 : null,
+            width: problems.length > 15 || isMobile() ? 80 : null,
             renderHeader: (h, params) => {
               return h('Tooltip', {
                 props: {
@@ -373,6 +378,10 @@
     top: 14px;
     right: 16px;
     z-index: 1000;
+  }
+
+  .rank-settings-icon {
+    cursor: pointer;
   }
 
   .screen-full {

@@ -3,6 +3,47 @@
 Las notas visibles en la aplicación se generan desde este archivo al compilar.
 Las entradas describen funciones implementadas; no acreditan un despliegue.
 
+## [2.2.8] - 2026-12-07
+
+### Cuentas
+- Registro: el nombre real es obligatorio y se valida (3 a 50 letras con espacios, apóstrofos, puntos o guiones). Los campos no dejan escribir más de lo permitido: usuario 16, correo 50, nombre real 50, contraseña 64.
+- Perfil, cambio de correo y contraseña, recuperación de contraseña y Admin → Usuarios usan los mismos límites que el servidor. Al importar usuarios se indica la fila con datos no válidos antes de enviar.
+
+### Navegación
+- Una dirección con barras repetidas (por ejemplo `https://sitio//` o `//problem`) dejaba la página en blanco y sin poder usarla: vue-router intentaba cambiar a otra dirección y el navegador lo bloqueaba. Ahora la ruta se limpia antes de cargar la app, y nginx redirige `//ruta` a `/ruta`.
+
+### Modo oscuro
+- Concurso: los nombres y puntajes del «Top del Ranking» y los íconos del menú se leen en modo oscuro; los números del podio usan texto oscuro sobre dorado, plata y bronce.
+- El mensaje «Sin anuncios» (y los demás estados vacíos) usan el color atenuado del tema.
+
+## [2.2.7] - 2026-12-04
+
+### Concursos y cuentas
+- Clasificación: el engranaje de configuración se abre con un clic y sus opciones (menú, gráfico, actualización automática, modo presentación, CSV) ya no quedan recortadas por la tarjeta.
+- Admin → Usuarios: el campo «Nueva contraseña» del diálogo de edición vuelve a aceptar lo que se escribe, así que el cambio de contraseña se guarda.
+- Inicio de sesión: el campo indica «Usuario o correo».
+
+### Seguridad
+- Dependencias de compilación: cross-spawn 7.1.1, ws 5.2.8 y http-proxy-middleware 2.0.12. Los idiomas solo aceptan los publicados (vue-i18n 7). Excepciones de los avisos sin parche revisadas en `docs/seguridad`.
+
+## [2.2.6] - 2026-11-30
+
+### Experiencia
+- Modo oscuro: los avisos emergentes (por ejemplo «¡Por favor inicie sesión primero!» y los errores) ya no salen con texto claro sobre fondo blanco; el título del concurso en el inicio y la página «no encontrado» se leen.
+- Seguridad: con muchas sesiones abiertas, las tarjetas se acomodan en filas en lugar de quedar como líneas ilegibles.
+- Móvil: los títulos de anuncios ya no caen letra por letra; las tablas de envíos, del detalle del envío y del asistente ACM se desplazan horizontalmente sin estirar la página; el perfil público y el formulario de perfil usan todo el ancho.
+- Contraste: etiquetas naranja («Error de Compilación», «Pendiente»), etiqueta de duración del inicio, estados de la lista de concursos del admin, ayudas de la importación y etiquetas de la sesión del panel.
+- El token del servidor de evaluación ya no se sale del panel en pantallas angostas.
+
+## [2.2.5] - 2026-11-30
+
+### Experiencia
+- En modo oscuro se leen las opciones de los desplegables y submenús (Ranking, filtro de estado de envíos, regla y estado de concursos, dificultad de problemas).
+- Los filtros desplegables de envíos, problemas y concursos se abren hacia la derecha y ya no quedan cortados por el borde del panel.
+- Móvil: en el concurso, el menú pasa arriba como una fila deslizable y ya no tapa las tarjetas; los datos del concurso se muestran como lista en lugar de una tabla con el texto partido letra por letra.
+- Móvil: la lista de concursos ocupa todo el ancho y el estado se lee en una sola línea; las tablas de ranking (ACM, OI y del concurso) se desplazan horizontalmente en lugar de aplastar las columnas.
+- El nombre de usuario en los rankings usa el color del tema y se lee en modo oscuro.
+
 ## [2.2.4] - 2026-11-29
 
 ### Experiencia

@@ -27,6 +27,7 @@
   import moment from 'moment'
   import Pagination from '@oj/components/Pagination.vue'
   import api from '@oj/api'
+  import { mobileColumns } from '@/utils/responsive'
 
   export default {
     name: 'acm-helper',
@@ -132,6 +133,10 @@
         pagedAcInfo: [],
         problemsMap: []
       }
+    },
+    created () {
+      // En móvil la tabla se desplaza en lugar de partir el texto letra por letra.
+      mobileColumns(this.columns, 120)
     },
     mounted () {
       this.contestID = this.$route.params.contestID

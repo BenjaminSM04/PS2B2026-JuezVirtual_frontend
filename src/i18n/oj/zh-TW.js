@@ -187,7 +187,7 @@ export const m = {
   Sessions: '登入記錄',
   Two_Factor_Authentication: '兩步驟驗證',
   // Login.vue
-  LoginUsername: '使用者名稱',
+  LoginUsername: '使用者名稱或電子郵件',
   LoginPassword: '密碼',
   TFA_Code: '兩步驟驗證碼',
   No_Account: '沒有帳號，立即註冊!',
