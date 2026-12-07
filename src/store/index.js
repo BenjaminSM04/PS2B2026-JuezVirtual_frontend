@@ -52,13 +52,17 @@ const rootActions = {
     commit(types.CHANGE_MODAL_STATUS, payload)
   },
   changeDomTitle ({commit, state}, payload) {
+    // Antes de cargar la configuración el atajo es undefined, y el valor de fábrica «oj»
+    // no identifica al sitio: en ambos casos se muestra la marca.
+    const configured = String(state.website.website_name_shortcut || '').trim()
+    const brand = configured && configured.toLowerCase() !== 'oj' ? configured : 'LizardJudge'
     if (payload && payload.title) {
-      window.document.title = state.website.website_name_shortcut + ' | ' + payload.title
+      window.document.title = brand + ' | ' + payload.title
     } else {
       // Los títulos de ruta están en inglés; se traducen si hay clave en el idioma activo.
       const title = state.route.meta.title || ''
       const key = 'm.Route_' + title.replace(/ /g, '_')
-      window.document.title = state.website.website_name_shortcut + ' | ' + (i18n.te(key) ? i18n.t(key) : title)
+      window.document.title = brand + ' | ' + (i18n.te(key) ? i18n.t(key) : title)
     }
   }
 }

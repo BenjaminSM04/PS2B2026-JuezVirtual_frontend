@@ -9,6 +9,7 @@ import ivesES from 'iview/dist/locale/es-ES'
 // element UI
 import elenUS from 'element-ui/lib/locale/lang/en'
 import elesES from 'element-ui/lib/locale/lang/es'
+import { guardLocales } from './localeGuard'
 
 Vue.use(VueI18n)
 
@@ -46,10 +47,12 @@ const i18n = new VueI18n({
   fallbackLocale: 'en-US',
   messages: messages
 })
+const checkLocale = guardLocales(i18n, availableLocales)
 if (typeof document !== 'undefined') document.documentElement.lang = initialLocale === 'es-LA' ? 'es' : 'en'
 
 // Change the active locale and persist it so it survives reloads.
 export function setLanguage (locale) {
+  checkLocale(locale)
   i18n.locale = locale
   if (typeof document !== 'undefined') document.documentElement.lang = locale === 'es-LA' ? 'es' : 'en'
   storage.set(STORAGE_KEY.LANGUAGE, locale)

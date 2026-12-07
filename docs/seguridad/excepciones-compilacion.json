@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-29",
+  "reviewed_at": "2026-12-04",
   "exceptions": [
     {
       "id": 1124252,
@@ -169,9 +169,51 @@
         "webpack>watchpack>watchpack-chokidar2>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
         "webpack>watchpack>watchpack-chokidar2>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component"
       ],
-      "expires": "2026-12-05",
+      "expires": "2026-12-29",
       "owner": "BenjaminSM04",
       "backport": "LIZARD_LINEAR_URI_DECODE",
+      "test": "tests/build-security.js"
+    },
+    {
+      "id": 1250741,
+      "module": "webpack-dev-middleware",
+      "version": "1.12.2",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-g84c-rxfj-3j2c",
+      "paths": [
+        "webpack-dev-middleware"
+      ],
+      "backport": "LIZARD_CONTAINED_OUTPUT",
+      "expires": "2026-12-29",
+      "owner": "BenjaminSM04",
+      "test": "tests/build-security.js"
+    },
+    {
+      "id": 1251017,
+      "module": "html-minifier",
+      "version": "3.5.21",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-9wmg-23wv-h297",
+      "paths": [
+        "html-webpack-plugin>html-minifier"
+      ],
+      "backport": "LIZARD_NO_CUSTOM_FRAGMENTS",
+      "expires": "2026-12-29",
+      "owner": "BenjaminSM04",
+      "test": "tests/build-security.js"
+    },
+    {
+      "id": 1251589,
+      "module": "vue-i18n",
+      "version": "7.8.1",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w",
+      "paths": [
+        "vue-i18n"
+      ],
+      "backport": "LIZARD_LOCALE_ALLOWLIST",
+      "expires": "2026-12-29",
+      "owner": "BenjaminSM04",
       "test": "tests/build-security.js"
     }
   ]

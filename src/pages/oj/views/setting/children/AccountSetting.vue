@@ -31,6 +31,7 @@
             <PasswordInput
               class="custom-input"
               v-model="formPassword.new_password"
+              :maxlength="limits.password"
               autocomplete="new-password"
             />
           </FormItem>
@@ -42,6 +43,7 @@
             <PasswordInput
               class="custom-input"
               v-model="formPassword.again_password"
+              :maxlength="limits.password"
               autocomplete="new-password"
             />
           </FormItem>
@@ -120,6 +122,8 @@
             <Input
               class="custom-input"
               v-model="formEmail.new_email"
+              type="email"
+              :maxlength="limits.email"
             />
           </FormItem>
 
@@ -155,6 +159,7 @@
 import api from '@oj/api'
 import PasswordInput from '@/components/PasswordInput.vue'
 import { FormMixin } from '@oj/components/mixins'
+import { LIMITS } from '@/utils/accountRules'
 
 export default {
   components: {PasswordInput},
@@ -191,7 +196,7 @@ export default {
       // Política de contraseña fuerte (mismo set que registro/reset)
       const SPECIAL_CHARS = `!@#$%^&*()_+\\-=\\[\\]{};':",.<>/?\\\\|\`~`
       const passwordRegex = new RegExp(
-        `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,}$`
+        `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,64}$`
       )
 
       if (value && !passwordRegex.test(value)) {
@@ -216,6 +221,7 @@ export default {
     }
 
     return {
+      limits: LIMITS,
 
       loading: {
         btnPassword: false,
@@ -285,6 +291,11 @@ export default {
           {
             type: 'email',
             message: 'Ingrese un correo válido',
+            trigger: 'change'
+          },
+          {
+            max: LIMITS.email,
+            message: this.$i18n.t('m.Email_Max_Length'),
             trigger: 'change'
           }
         ],

@@ -5,14 +5,14 @@
       <div class="auth-form">
         <Form :rules="ruleResetPassword" :model="formResetPassword" ref="formResetPassword">
           <Form-item prop="email">
-            <Input v-model="formResetPassword.email" :placeholder="$t('m.ApplyEmail')" size="large" @on-enter="sendEmail">
+            <Input v-model="formResetPassword.email" type="email" :maxlength="50" :placeholder="$t('m.ApplyEmail')" size="large" @on-enter="sendEmail">
             <Icon type="ios-email-outline" slot="prepend"></Icon>
             </Input>
           </Form-item>
           <Form-item prop="captcha">
             <div class="auth-captcha">
               <div class="auth-captcha__code">
-                <Input v-model="formResetPassword.captcha" :placeholder="$t('m.RCaptcha')" size="large" @on-enter="sendEmail">
+                <Input v-model="formResetPassword.captcha" :maxlength="16" :placeholder="$t('m.RCaptcha')" size="large" @on-enter="sendEmail">
                 <Icon type="ios-lightbulb-outline" slot="prepend"></Icon>
                 </Input>
               </div>

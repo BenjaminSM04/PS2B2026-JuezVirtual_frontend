@@ -160,6 +160,14 @@
     }
   }
 
+  // Móvil: el título usa toda la fila (antes quedaba casi sin ancho y caía letra por letra).
+  @media (max-width: 768px) {
+    .announcements-container li .flex-container { flex-wrap: wrap; }
+    .announcements-container li .flex-container .title { flex: 1 1 100%; min-width: 0; }
+    .announcements-container li .flex-container .date,
+    .announcements-container li .flex-container .creator { width: auto; text-align: left; padding: 4px 0 0 10px; font-size: 12px; }
+  }
+
   .content-container {
     padding: 0 20px 20px 20px;
   }

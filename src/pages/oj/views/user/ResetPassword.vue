@@ -5,19 +5,19 @@
       <div class="auth-form">
         <Form :model="formResetPassword" ref="formResetPassword" :rules="ruleResetPassword">
           <Form-item prop="password">
-            <PasswordInput v-model="formResetPassword.password" autocomplete="new-password" :placeholder="$t('m.RPassword')" size="large">
+            <PasswordInput v-model="formResetPassword.password" :maxlength="64" autocomplete="new-password" :placeholder="$t('m.RPassword')" size="large">
             <Icon type="ios-locked-outline" slot="prepend"></Icon>
             </PasswordInput>
           </Form-item>
           <Form-item prop="passwordAgain">
-            <PasswordInput v-model="formResetPassword.passwordAgain" autocomplete="new-password" :placeholder="$t('m.RPassword_Again')" size="large">
+            <PasswordInput v-model="formResetPassword.passwordAgain" :maxlength="64" autocomplete="new-password" :placeholder="$t('m.RPassword_Again')" size="large">
             <Icon type="ios-locked-outline" slot="prepend"></Icon>
             </PasswordInput>
           </Form-item>
           <Form-item prop="captcha">
             <div class="auth-captcha">
               <div class="auth-captcha__code">
-                <Input v-model="formResetPassword.captcha" :placeholder="$t('m.RCaptcha')" size="large" @on-enter="resetPassword">
+                <Input v-model="formResetPassword.captcha" :maxlength="16" :placeholder="$t('m.RCaptcha')" size="large" @on-enter="resetPassword">
                 <Icon type="ios-lightbulb-outline" slot="prepend"></Icon>
                 </Input>
               </div>
@@ -63,7 +63,7 @@
       const SPECIAL_CHARS = `!@#$%^&*()_+\\-=\\[\\]{};':",.<>/?\\\\|\`~`
       const CheckPassword = (rule, value, callback) => {
         const passwordRegex = new RegExp(
-          `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,}$`
+          `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[${SPECIAL_CHARS}])[A-Za-z\\d${SPECIAL_CHARS}]{8,64}$`
         )
         if (value === '') {
           callback(new Error(this.$i18n.t('m.Password_is_required')))

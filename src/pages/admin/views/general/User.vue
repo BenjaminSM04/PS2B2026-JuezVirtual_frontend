@@ -205,22 +205,22 @@
         <el-row :gutter="24">
           <el-col :xs="24" :sm="12">
             <el-form-item :label="$t('m.User_Username')" prop="username" required>
-              <el-input v-model="user.username"></el-input>
+              <el-input v-model="user.username" :maxlength="32"></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12">
             <el-form-item :label="$t('m.User_Real_Name')" prop="real_name" required>
-              <el-input v-model="user.real_name"></el-input>
+              <el-input v-model="user.real_name" :maxlength="limits.realName"></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12">
             <el-form-item :label="$t('m.User_Email')" prop="email" required>
-              <el-input v-model="user.email"></el-input>
+              <el-input v-model="user.email" type="email" :maxlength="limits.email"></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12">
             <el-form-item :label="$t('m.User_New_Password')" prop="password">
-              <PasswordInput v-if="showUserDialog" admin v-model="user.password" autocomplete="new-password"/>
+              <PasswordInput v-if="showUserDialog" admin v-model="user.password" :maxlength="limits.password" autocomplete="new-password"/>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12">
@@ -286,6 +286,7 @@
   import api from '../../api.js'
   import utils from '@/utils/utils'
   import PasswordInput from '@/components/PasswordInput.vue'
+  import { LIMITS, isValidRealName, normalizeRealName, realNameValidator } from '@/utils/accountRules'
 
   export default {
     name: 'User',
@@ -295,6 +296,8 @@
       const validateEmail = (rule, value, callback) => {
         if (!value) {
           callback(new Error(this.$i18n.t('m.Email_Required')))
+        } else if (value.length > LIMITS.email) {
+          callback(new Error(this.$i18n.t('m.Email_Max_Length')))
         } else if (!emailRegex.test(value)) {
           callback(new Error(this.$i18n.t('m.Email_Invalid')))
         } else {
@@ -304,7 +307,7 @@
       const validateOptionalPassword = (rule, value, callback) => {
         // Vacío = sin cambio de contraseña (campo opcional en edición admin).
         // Si hay valor, debe cumplir la política del backend: >=8, una mayúscula y un dígito.
-        if (value && (value.length < 8 || !/[A-Z]/.test(value) || !/\d/.test(value))) {
+        if (value && (value.length < 8 || value.length > LIMITS.password || !/[A-Z]/.test(value) || !/\d/.test(value))) {
           callback(new Error(this.$i18n.t('m.Password_Admin_Policy')))
         } else {
           callback()
@@ -330,6 +333,7 @@
         }
       }
       return {
+        limits: LIMITS,
         windowWidth: window.innerWidth,
         pageSize: 10,
         total: 0,
@@ -358,8 +362,7 @@
             {min: 1, max: 32, message: this.$i18n.t('m.Username_Length'), trigger: 'blur'}
           ],
           real_name: [
-            {required: true, message: this.$i18n.t('m.Real_Name_Required'), trigger: 'blur'},
-            {max: 32, message: this.$i18n.t('m.Max_32_Chars'), trigger: 'blur'}
+            {required: true, validator: realNameValidator(this.$i18n), trigger: 'blur'}
           ],
           email: [
             {required: true, validator: validateEmail, trigger: 'blur'}
@@ -411,6 +414,7 @@
             this.$error(this.$i18n.t('m.Fix_Form_Errors'))
             return
           }
+          this.user.real_name = normalizeRealName(this.user.real_name)
           api.editUser(this.user).then(res => {
             this.getUserList(this.currentPage)
           }).then(() => {
@@ -423,9 +427,10 @@
       openUserDialog (id) {
         this.showUserDialog = true
         api.getUser(id).then(res => {
-          this.user = res.data.data
-          this.user.password = ''
-          this.user.real_tfa = this.user.two_factor_auth
+          // password y real_tfa no vienen del backend: se crean antes de asignar
+          // para que Vue los vuelva reactivos (si no, el campo de contraseña no acepta lo escrito)
+          const data = res.data.data
+          this.user = Object.assign({}, data, {password: '', real_tfa: data.two_factor_auth})
         })
       },
       // 获取用户列表
@@ -497,6 +502,15 @@
         })
       },
       handleUsersUpload () {
+        // Mismas reglas que el backend: se avisa la fila exacta antes de enviar todo el archivo.
+        const invalid = this.uploadUsers.findIndex(row => !isValidRealName(row[3]) ||
+          String(row[2]).length > LIMITS.email || String(row[1]).length > LIMITS.password)
+        if (invalid !== -1) {
+          const row = this.uploadUsers[invalid]
+          this.$error(`Fila ${invalid + 1} (${row[0]}): revisa el nombre real (3 a 50 letras), ` +
+            `el correo (máx. ${LIMITS.email}) y la contraseña (máx. ${LIMITS.password}).`)
+          return
+        }
         api.importUsers(this.uploadUsers).then(res => {
           this.getUserList(1)
           this.handleResetData()

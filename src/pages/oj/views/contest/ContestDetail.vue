@@ -116,7 +116,15 @@
               </Col>
             </Row>
 
-            <Table :columns="columns" :data="contest_table" disabled-hover style="margin-bottom: 40px;"></Table>
+            <Table class="contest-info-table" :columns="columns" :data="contest_table" disabled-hover style="margin-bottom: 40px;"></Table>
+            <!-- En móvil la tabla de 5 columnas partía el texto letra por letra: se muestra como lista. -->
+            <dl class="contest-info-mobile">
+              <div><dt>{{$t('m.StartAt')}}</dt><dd>{{contest.start_time | localtime}}</dd></div>
+              <div><dt>{{$t('m.EndAt')}}</dt><dd>{{contest.end_time | localtime}}</dd></div>
+              <div><dt>{{$t('m.ContestType')}}</dt><dd>{{contest.contest_type ? $t('m.' + contest.contest_type.replace(' ', '_')) : ''}}</dd></div>
+              <div><dt>{{$t('m.Rule')}}</dt><dd>{{contest.rule_type ? $t('m.' + contest.rule_type) : ''}}</dd></div>
+              <div><dt>{{$t('m.Creator')}}</dt><dd>{{contest.created_by ? contest.created_by.username : ''}}</dd></div>
+            </dl>
           </div>
       </div>
 
@@ -463,12 +471,13 @@
     }
   }
 
+  // Íconos del menú con el color de marca del tema (el guindo fijo no se veía en modo oscuro).
   #contest-menu .ivu-icon {
-    color: @oj-guindo;
+    color: var(--lj-primary);
   }
 
   #contest-menu .ivu-menu-item-active .ivu-icon {
-    color: #6D6E71;
+    color: var(--lj-muted);
   }
 
   .contest-timer {
@@ -632,7 +641,7 @@
     align-items: center;
     gap: 12px;
     padding: 12px 20px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 1px solid var(--lj-border);
 
     &:last-child {
       border-bottom: none;
@@ -645,28 +654,30 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: #e6e9ed;
-      color: #2c3e50;
+      background: var(--lj-soft);
+      color: var(--lj-text);
       font-weight: 700;
       font-size: 13px;
       flex-shrink: 0;
     }
 
-    .rank-pos-1 { background: #f1c40f; color: #fff; }
-    .rank-pos-2 { background: #bdc3c7; color: #fff; }
-    .rank-pos-3 { background: #cd7f32; color: #fff; }
+    // Texto oscuro sobre dorado, plata y bronce: el blanco no tenía contraste suficiente.
+    .rank-pos-1 { background: #f1c40f; color: #1f2a24; }
+    .rank-pos-2 { background: #bdc3c7; color: #1f2a24; }
+    .rank-pos-3 { background: #cd7f32; color: #1f2a24; }
 
     .rank-name {
       flex: 1;
       font-weight: 600;
-      color: #2c3e50;
+      // Colores del tema: en modo oscuro el gris azulado fijo no se leía.
+      color: var(--lj-text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .rank-score {
-      color: @oj-guindo;
+      color: var(--lj-primary);
       font-weight: 700;
       font-size: 14px;
     }
@@ -680,7 +691,7 @@
 
   li {
     padding: 12px 20px;
-    border-bottom: 1px solid #f0f2f5;
+    border-bottom: 1px solid var(--lj-border);
     cursor: pointer;
     transition: background-color 0.15s;
 
@@ -707,4 +718,22 @@
     }
   }
 }
+
+  .contest-info-mobile { display: none; }
+
+  // Móvil: el menú del concurso pasa arriba como fila deslizable y el contenido usa todo el ancho.
+  @media (max-width: 768px) {
+    .flex-container { flex-direction: column; align-items: stretch; }
+    .flex-container #contest-main { width: 100%; flex: none; order: 2; }
+    .flex-container #contest-menu { width: 100%; margin: 0 0 14px; order: 1; }
+    #contest-menu /deep/ ul { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    #contest-menu /deep/ li { flex: none; white-space: nowrap; border-bottom: 0; }
+    .contest-info-table { display: none; }
+    .contest-info-mobile {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 30px;
+      > div { background: var(--lj-surface); border: 1px solid var(--lj-border); border-radius: 10px; padding: 10px 12px; }
+      dt { font-size: 12px; color: var(--lj-muted); }
+      dd { margin: 2px 0 0; font-weight: 600; color: var(--lj-text); word-break: break-word; }
+    }
+  }
 </style>
