@@ -8,6 +8,8 @@ import i18n from '@/i18n'
 
 Vue.use(Vuex)
 const debug = process.env.NODE_ENV !== 'production'
+// Último título pedido (refreshDomTitle lo reutiliza al cambiar de idioma).
+let lastTitlePayload = null
 
 const rootState = {
   website: {},
@@ -48,10 +50,15 @@ const rootActions = {
       })
     }, () => {})  // el aviso ya lo muestra la capa de API
   },
+  refreshDomTitle ({dispatch}) {
+    // Al cambiar de idioma: el título de la pestaña se vuelve a calcular con el último dato recibido.
+    dispatch('changeDomTitle', lastTitlePayload)
+  },
   changeModalStatus ({commit}, payload) {
     commit(types.CHANGE_MODAL_STATUS, payload)
   },
   changeDomTitle ({commit, state}, payload) {
+    lastTitlePayload = payload
     // Antes de cargar la configuración el atajo es undefined, y el valor de fábrica «oj»
     // no identifica al sitio: en ambos casos se muestra la marca.
     const configured = String(state.website.website_name_shortcut || '').trim()
