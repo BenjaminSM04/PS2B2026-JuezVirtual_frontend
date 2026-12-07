@@ -12,6 +12,14 @@ Las entradas describen funciones implementadas; no acreditan un despliegue.
 ### Navegación
 - Una dirección con barras repetidas (por ejemplo `https://sitio//` o `//problem`) dejaba la página en blanco y sin poder usarla: vue-router intentaba cambiar a otra dirección y el navegador lo bloqueaba. Ahora la ruta se limpia antes de cargar la app, y nginx redirige `//ruta` a `/ruta`.
 
+### Informe QA del 07/12
+- El título de la pestaña muestra «LizardJudge | …» (antes «oj | …» y, al cargar, «undefined | …»).
+- Inicio de sesión: el aviso del campo vacío dice «Escribe tu usuario o correo.».
+- Al abrir una página que pide sesión (por ejemplo Concursos) e iniciar sesión, se vuelve a esa página en lugar de quedarse en Inicio (solo rutas internas, una vez y por 10 minutos).
+- FAQ: se agregó el espacio en «como long long».
+- La lupa del buscador (y los demás íconos dentro de los campos) queda centrada en campos de 42 px.
+- Problemas → Etiquetas: con muchas etiquetas la columna se alargaba mucho. Ahora van en una caja recortada con «Ver todas (N)» / «Ver menos», un buscador de etiquetas y la etiqueta seleccionada arriba con una ✕ para quitar el filtro (también se quita pulsándola otra vez en la lista).
+
 ### Modo oscuro
 - Concurso: los nombres y puntajes del «Top del Ranking» y los íconos del menú se leen en modo oscuro; los números del podio usan texto oscuro sobre dorado, plata y bronce.
 - El mensaje «Sin anuncios» (y los demás estados vacíos) usan el color atenuado del tema.

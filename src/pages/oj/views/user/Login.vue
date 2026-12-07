@@ -39,6 +39,7 @@
   import api from '@oj/api'
   import PasswordInput from '@/components/PasswordInput.vue'
   import { FormMixin } from '@oj/components/mixins'
+  import { takeAfterLogin } from '@/utils/afterLogin'
 
   export default {
     components: {PasswordInput},
@@ -54,7 +55,7 @@
         },
         ruleLogin: {
           username: [
-            {required: true, message: this.$t('m.Username_is_required'), trigger: 'blur'}
+            {required: true, message: this.$t('m.Username_or_email_is_required'), trigger: 'blur'}
           ],
           password: [
             {required: true, message: this.$t('m.Password_is_required'), trigger: 'change'}
@@ -82,6 +83,8 @@
             this.changeModalStatus({visible: false})
             this.getProfile()
             this.$success(this.$i18n.t('m.Welcome_back'))
+            const next = takeAfterLogin()
+            if (next && next !== this.$route.fullPath) this.$router.push(next).catch(() => {})
           }, err => {
             this.btnLoginLoading = false
             // Password correcto + 2FA habilitado: el backend pide el código.
